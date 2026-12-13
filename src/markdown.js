@@ -23,7 +23,7 @@ md.renderer.rules.fence = (tokens, idx) => {
   const caption =
     file || lang ? `<figcaption><span>${escapeHtml(file)}</span><span>${escapeHtml(lang)}</span></figcaption>` : "";
   const body = isDiff ? renderDiff(token.content, lang) : renderCode(token.content, lang);
-  return `<figure class="lr-codigo${isDiff ? " lr-diff" : ""}${novo}">${caption}<div class="lr-codigo-rola" data-lr-rola>${body}</div></figure>\n`;
+  return `<figure class="lr-codigo${isDiff ? " lr-diff lr-largo" : ""}${novo}">${caption}<div class="lr-codigo-rola" data-lr-rola>${body}</div></figure>\n`;
 };
 
 function highlightLines(code, lang) {

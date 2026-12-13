@@ -456,3 +456,6 @@ td.lr-nivel--ok {
     color-mix(in srgb, var(--rf-title) 4%, transparent) 6px 12px
   );
 }
+.lr-linhas td {
+  vertical-align: top;
+}
