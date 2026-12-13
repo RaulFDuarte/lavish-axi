@@ -1,3 +1,51 @@
+# Fork rafer
+
+Fork do [kunchenguid/lavish-axi](https://github.com/kunchenguid/lavish-axi), rebaseado no upstream todo dia (só publica se o check inteiro passar). O README original segue abaixo.
+
+## O que muda em relação ao upstream
+
+**Editor (`src/`)**
+
+- Sem header fixo: os controles vão para o topo do painel lateral.
+- Chrome no tema Rafer, dia e noite pelo horário (nunca azul à noite), com barras de rolagem no tema.
+- Telemetria desligada no código, não por variável de ambiente.
+- Sem "Publish": só exportar.
+- Servidor não se desliga por ociosidade.
+- `/` lista as sessões abertas, com botão para encerrar cada uma (com confirmação). Serve como índice no celular.
+- Aviso quando a página atualiza com a aba em segundo plano (notificação e título piscando).
+- A página escolhe se a anotação começa ligada e se o painel começa aberto.
+- Qualquer elemento com `data-lavish-node` é anotável sozinho (nós e setas de diagrama, por exemplo).
+
+**Novos**
+
+- [`rafer-ui/`](rafer-ui/): o tema Rafer (tokens dia/noite e componentes `rf-`).
+- [`lavish-rafer/`](lavish-rafer/): gerador de Markdown para página Lavish. O agente escreve só o conteúdo; tema, estrutura, campos de resposta e envio são aplicados mecanicamente. Inclui:
+  - perguntas de escolha com campo de comentário;
+  - diagramas do archify anotáveis nó a nó e quadro Excalidraw;
+  - código com cor, números de linha e caminho, e diff lado a lado;
+  - resumo destacado, cores de melhora e piora, selos e IDs coloridos por gravidade;
+  - destaque automático do que mudou desde a última rodada;
+  - checagem de layout (desktop e celular) antes de publicar.
+- [`lavish-rafer/skill/`](lavish-rafer/skill/): skill `lavish` curta que substitui os playbooks do upstream, com modelos de diagrama já validados.
+
+## Economia de tokens
+
+Mesmo brief executado por um agente (Sonnet) com a skill original e com o lavish-rafer, sem feedback humano:
+
+| Teste                       | Original      | lavish-rafer  | Economia |
+| --------------------------- | ------------- | ------------- | -------- |
+| Decisão simples             | 58,1 mil      | 36,3 mil      | 38%      |
+| Relatório longo             | 58,7 mil      | 39,5 mil      | 33%      |
+| Plano com todos os recursos | 70,3 mil      | 55,5 mil      | 21%      |
+| Revisão de código           | 64,2 mil      | 38,8 mil      | 40%      |
+| Comparação de fornecedores  | 64,4 mil      | 39,4 mil      | 39%      |
+| Post-mortem com diagrama    | 52,7 mil      | 42,6 mil      | 19%      |
+| **Total**                   | **368,5 mil** | **252,1 mil** | **32%**  |
+
+Sem diagrama, a economia fica entre 33% e 40%. Com diagrama, cai para cerca de 20%, porque escrever a spec do diagrama tem custo próprio. Além de gastar menos, as páginas saem no tema Rafer com layout verificado. Nas páginas da skill original, o agente usou DaisyUI via CDN.
+
+---
+
 <h1 align="center">lavish-axi</h1>
 <p align="center">
   <a href="https://github.com/kunchenguid/lavish-axi/actions/workflows/ci.yml"
