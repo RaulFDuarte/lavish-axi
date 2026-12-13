@@ -2170,3 +2170,8 @@ body.layout-gate-active iframe#artifact {
 #shareArtifact {
   display: none;
 }
+/* Fork rafer: barras de rolagem finas na cor do tema. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-500) transparent;
+}
