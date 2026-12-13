@@ -22,6 +22,7 @@ body {
 }
 .lr-tabela {
   overflow-x: auto;
+  margin-bottom: 14px;
 }
 .lr-tabela table {
   width: 100%;
