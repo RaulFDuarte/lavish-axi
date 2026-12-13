@@ -1,0 +1,233 @@
+/* Estrutura fixa das páginas lavish-rafer, por cima do rafer.css. Uma coluna de texto legível;
+   diagramas, quadros e tabelas saem da coluna e usam a largura útil da janela. */
+html,
+body {
+  min-height: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+.lr-pagina {
+  max-width: 860px;
+}
+.lr-pagina > * {
+  min-width: 0;
+}
+
+.lr-largo {
+  position: relative;
+  left: 50%;
+  width: min(1400px, calc(100vw - 140px));
+  max-width: none;
+  transform: translateX(-50%);
+  margin: 18px 0;
+}
+.lr-tabela {
+  overflow-x: auto;
+}
+.lr-tabela table {
+  width: 100%;
+}
+.lr-pagina pre {
+  overflow-x: auto;
+}
+.lr-pagina img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure.lr-diagrama,
+figure.lr-quadro {
+  padding: 12px;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  background: var(--rf-surface);
+}
+figure.lr-diagrama svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--rf-font-mono);
+}
+figure.lr-diagrama [data-lavish-node] {
+  cursor: pointer;
+}
+figure.lr-diagrama .lr-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+figcaption {
+  font-size: 12px;
+  color: var(--rf-secondary);
+  margin-bottom: 8px;
+}
+
+/* Seções que mudaram na última rodada: contorno âmbar, que some na rodada seguinte. */
+.lr-secao {
+  position: relative;
+}
+.lr-secao.lr-mudou {
+  outline: 1px solid var(--rf-warn);
+  outline-offset: 10px;
+  border-radius: 6px;
+  margin: 34px 0;
+}
+.lr-selo {
+  position: absolute;
+  top: -22px;
+  right: -6px;
+  font-size: 11px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--rf-warn);
+  background: color-mix(in srgb, var(--rf-warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rf-warn) 45%, transparent);
+}
+
+/* Perguntas: alternativas nativas + comentário sempre presente. */
+.lr-pergunta {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+.lr-pergunta legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--rf-title);
+}
+.lr-dica {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--rf-secondary);
+}
+.lr-opcoes {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.lr-opcao {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.lr-opcao:hover {
+  border-color: var(--rf-border);
+}
+.lr-opcao:has(input:checked) {
+  border-color: var(--rf-accent);
+  background: color-mix(in srgb, var(--rf-accent) 8%, transparent);
+}
+.lr-opcao input {
+  margin-top: 4px;
+  flex: 0 0 auto;
+}
+.lr-desc {
+  color: var(--rf-body);
+}
+.lr-pergunta textarea,
+.lr-comentario-geral textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+}
+
+/* Envio: comentário geral e botão fixos no pé da página. */
+.lr-envio {
+  margin-top: 40px;
+  display: grid;
+  gap: 10px;
+}
+.lr-comentario-geral {
+  display: grid;
+  gap: 6px;
+  color: var(--rf-title);
+  font-weight: 600;
+}
+.lr-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+  backdrop-filter: blur(8px);
+}
+.lr-barra kbd {
+  font: 12px var(--rf-font-mono);
+  border: 1px solid var(--rf-border);
+  border-radius: 4px;
+  padding: 0 5px;
+  color: var(--rf-secondary);
+}
+.lr-mais {
+  color: var(--rf-secondary);
+}
+.lr-status {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--rf-secondary);
+}
+.lr-status.is-ok {
+  color: var(--rf-ok);
+}
+
+@media (max-width: 700px) {
+  .lr-largo {
+    width: calc(100vw - 40px);
+  }
+  .lr-secao.lr-mudou {
+    outline-offset: 6px;
+  }
+}
+
+/* Diagramas archify nas cores Rafer. Mesmos nomes de variável do archify; vencem pela especificidade.
+   Noite: nenhum azul (frontend vira dourado, banco de dados rosa quente, externo areia). */
+[data-theme="dia"] .lr-diagrama svg {
+  --grid: #1b302d;
+  --mask: #132220;
+  --text: #e8f2ee;
+  --text-muted: #c9d7d2;
+  --text-dim: #8fa3a0;
+  --arrow: #8fa3a0;
+  --arrow-emphasis: #8fdcc6;
+  --panel-border: rgba(143, 220, 198, 0.24);
+  --lane-fill: rgba(0, 0, 0, 0.18);
+  --lane-stroke: rgba(143, 220, 198, 0.24);
+}
+[data-theme="noite"] .lr-diagrama svg {
+  --grid: #33251b;
+  --mask: #221914;
+  --text: #f2e6d0;
+  --text-muted: #dccdb5;
+  --text-dim: #a8957a;
+  --arrow: #a8957a;
+  --arrow-emphasis: #b2d98a;
+  --panel-border: rgba(224, 160, 100, 0.24);
+  --lane-fill: rgba(16, 10, 6, 0.35);
+  --lane-stroke: rgba(224, 160, 100, 0.24);
+  --frontend-fill: rgba(240, 196, 90, 0.14);
+  --frontend-stroke: #f0c45a;
+  --backend-fill: rgba(178, 217, 138, 0.14);
+  --backend-stroke: #b2d98a;
+  --database-fill: rgba(232, 160, 191, 0.15);
+  --database-stroke: #e8a0bf;
+  --cloud-fill: rgba(247, 177, 60, 0.13);
+  --cloud-stroke: #f7b13c;
+  --security-fill: rgba(255, 122, 107, 0.13);
+  --security-stroke: #ff9d8f;
+  --messagebus-fill: rgba(242, 160, 101, 0.13);
+  --messagebus-stroke: #f2a065;
+  --external-fill: rgba(168, 149, 122, 0.2);
+  --external-stroke: #c8b79d;
+}
