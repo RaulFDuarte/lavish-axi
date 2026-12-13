@@ -72,6 +72,9 @@ figcaption {
   border-radius: 6px;
   margin: 34px 0;
 }
+[data-theme="dia"] .lr-selo {
+  background: color-mix(in srgb, var(--rf-warn) 16%, #121d1f);
+}
 .lr-selo {
   position: absolute;
   z-index: 1;
