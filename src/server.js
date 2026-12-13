@@ -771,8 +771,14 @@ export async function serve({
     return defaultJsonParser(req, res, next);
   });
 
-  app.get("/", (_req, res) => {
-    res.type("html").send(createLandingHtml());
+  app.get("/", async (_req, res, next) => {
+    try {
+      // Fork rafer: a raiz lista as sessões abertas (favorito no celular, um toque para abrir).
+      const sessions = (await store.listSessions()).filter((session) => session.status !== "ended");
+      res.type("html").send(await createSessionsHtml(sessions));
+    } catch (error) {
+      next(error);
+    }
   });
 
   app.get("/health", async (req, res) => {
@@ -2499,8 +2505,29 @@ function wantsHtml(req) {
   return accept.toLowerCase().includes("text/html");
 }
 
-function createLandingHtml() {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lavish Editor</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f4ef;color:#25221f;font:16px/1.5 system-ui,sans-serif}.card{width:min(560px,calc(100% - 40px));padding:32px;border:1px solid #d9d0c5;border-radius:16px;background:#fffdf9;box-shadow:0 12px 40px #25221f18}h1{margin:0 0 12px;font-size:26px}p{margin:0}</style></head><body><main class="card"><h1>Lavish Editor is running</h1><p>Open the review session URL printed by your agent.</p></main></body></html>`;
+// Fork rafer: lista de sessões abertas, mais recentes primeiro, no tema Rafer.
+async function createSessionsHtml(sessions) {
+  const items = await Promise.all(
+    sessions
+      .sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")))
+      .map(async (session) => {
+        let title = "";
+        try {
+          const head = (await readFile(session.file, "utf8")).slice(0, 4096);
+          title = /<title>([^<]*)<\/title>/i.exec(head)?.[1]?.trim() || "";
+        } catch {
+          // Arquivo apagado: fica o nome.
+        }
+        const name = path.basename(session.file);
+        const folder = path.basename(path.dirname(session.file));
+        const when = session.updated_at
+          ? new Date(session.updated_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
+          : "";
+        return `<li><a href="/session/${escapeHtml(session.key)}"><b>${escapeHtml(title || name)}</b><span>${escapeHtml(folder)}/${escapeHtml(name)} · ${escapeHtml(when)}</span></a></li>`;
+      }),
+  );
+  const list = items.length ? `<ul>${items.join("")}</ul>` : "<p>Nenhuma sessão aberta.</p>";
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lavish</title><style>body{margin:0;min-height:100vh;background:#152523;color:#c9d7d2;font:15px/1.5 Inter,system-ui,sans-serif}html.noite body{background:#1c1514;color:#dccdb5}main{width:min(640px,calc(100% - 32px));margin:0 auto;padding:32px 0}h1{font:500 24px Georgia,serif;color:#e8f2ee;margin:0 0 16px}html.noite h1{color:#f2e6d0}ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}a{display:grid;gap:2px;padding:14px 16px;border-radius:12px;border:1px solid rgba(143,220,198,.24);background:rgba(0,0,0,.18);color:inherit;text-decoration:none}html.noite a{border-color:rgba(224,160,100,.24)}a b{color:#e8f2ee;font-weight:600}html.noite a b{color:#f2e6d0}a span{font-size:12px;opacity:.75;overflow-wrap:anywhere}</style><script>{const h=new Date().getHours();if(h>=19||h<6)document.documentElement.classList.add("noite");}</script></head><body><main><h1>Sessões abertas</h1>${list}</main></body></html>`;
 }
 
 function createDeniedHtml({ title, message, workingUrl }) {
