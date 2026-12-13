@@ -28,6 +28,12 @@ Fork do [kunchenguid/lavish-axi](https://github.com/kunchenguid/lavish-axi), reb
   - checagem de layout (desktop e celular) antes de publicar.
 - [`lavish-rafer/skill/`](lavish-rafer/skill/): skill `lavish` curta que substitui os playbooks do upstream, com modelos de diagrama já validados.
 
+## Requisitos do lavish-rafer
+
+- Node 22 ou mais novo, e `npm ci` dentro de `lavish-rafer/`.
+- Google Chrome ou Chromium, usado na checagem de layout e na extração dos diagramas. O caminho padrão é `/usr/bin/google-chrome`; para outro, use `LAVISH_RAFER_CHROME`.
+- [archify](https://github.com/tt-a1i/archify), obrigatório para os blocos `::: diagrama`. Ele valida a spec e desenha o diagrama, e o lavish-rafer embute o SVG na página com cada nó anotável. Instale como skill de agente: `npx skills add tt-a1i/archify -g`. O caminho padrão é `~/.agents/skills/archify/bin/archify.mjs`; para outro, use `LAVISH_RAFER_ARCHIFY`. Sem ele, o resto da página funciona normalmente.
+
 ## Economia de tokens
 
 Mesmo brief executado por um agente (Sonnet) com a skill original e com o lavish-rafer, sem feedback humano:
