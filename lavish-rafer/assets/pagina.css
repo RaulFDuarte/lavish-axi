@@ -1,0 +1,461 @@
+/* Estrutura fixa das páginas lavish-rafer, por cima do rafer.css. Uma coluna de texto legível;
+   diagramas, quadros e tabelas saem da coluna e usam a largura útil da janela. */
+html,
+body {
+  min-height: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+.lr-pagina {
+  max-width: 860px;
+}
+.lr-pagina > * {
+  min-width: 0;
+}
+
+.lr-largo {
+  position: relative;
+  left: 50%;
+  width: min(1400px, calc(100vw - 140px));
+  max-width: none;
+  transform: translateX(-50%);
+  margin: 18px 0;
+}
+.lr-tabela {
+  overflow-x: auto;
+}
+.lr-tabela table {
+  width: 100%;
+}
+.lr-pagina pre {
+  overflow-x: auto;
+}
+.lr-pagina img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure.lr-diagrama,
+figure.lr-quadro {
+  padding: 12px;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  background: var(--rf-surface);
+}
+figure.lr-diagrama svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--rf-font-mono);
+}
+figure.lr-diagrama [data-lavish-node] {
+  cursor: pointer;
+}
+figure.lr-diagrama .lr-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+figcaption {
+  font-size: 12px;
+  color: var(--rf-secondary);
+  margin-bottom: 8px;
+}
+
+/* Seções que mudaram na última rodada: contorno âmbar, que some na rodada seguinte. */
+.lr-secao {
+  position: relative;
+}
+.lr-secao.lr-mudou {
+  outline: 1px solid var(--rf-warn);
+  outline-offset: 10px;
+  border-radius: 6px;
+  margin: 34px 0;
+}
+.lr-selo {
+  position: absolute;
+  top: -22px;
+  right: -6px;
+  font-size: 11px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--rf-warn);
+  background: color-mix(in srgb, var(--rf-warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rf-warn) 45%, transparent);
+}
+
+/* Perguntas: alternativas nativas + comentário sempre presente. */
+.lr-pergunta {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+.lr-pergunta legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--rf-title);
+}
+.lr-dica {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--rf-secondary);
+}
+.lr-opcoes {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.lr-opcao {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.lr-opcao:hover {
+  border-color: var(--rf-border);
+}
+.lr-opcao:has(input:checked) {
+  border-color: var(--rf-accent);
+  background: color-mix(in srgb, var(--rf-accent) 8%, transparent);
+}
+.lr-opcao input {
+  margin-top: 4px;
+  flex: 0 0 auto;
+}
+.lr-desc {
+  color: var(--rf-body);
+}
+.lr-pergunta textarea,
+.lr-comentario-geral textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-weight: 400;
+}
+
+/* Envio: comentário geral e botão fixos no pé da página. */
+.lr-envio {
+  margin-top: 40px;
+  display: grid;
+  gap: 10px;
+}
+.lr-comentario-geral {
+  display: grid;
+  gap: 6px;
+  color: var(--rf-title);
+  font-weight: 600;
+}
+.lr-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+  backdrop-filter: blur(8px);
+}
+.lr-barra kbd {
+  font: 12px var(--rf-font-mono);
+  border: 1px solid var(--rf-border);
+  border-radius: 4px;
+  padding: 0 5px;
+  color: var(--rf-secondary);
+}
+.lr-mais {
+  color: var(--rf-secondary);
+}
+.lr-status {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--rf-secondary);
+}
+.lr-status.is-ok {
+  color: var(--rf-ok);
+}
+
+@media (max-width: 700px) {
+  .lr-largo {
+    width: calc(100vw - 40px);
+  }
+  .lr-secao.lr-mudou {
+    outline-offset: 6px;
+  }
+}
+
+/* Diagramas archify nas cores Rafer. Mesmos nomes de variável do archify; vencem pela especificidade.
+   Noite: nenhum azul (frontend vira dourado, banco de dados rosa quente, externo areia). */
+[data-theme="dia"] .lr-diagrama svg {
+  --grid: #1b302d;
+  --mask: #132220;
+  --text: #e8f2ee;
+  --text-muted: #c9d7d2;
+  --text-dim: #8fa3a0;
+  --arrow: #8fa3a0;
+  --arrow-emphasis: #8fdcc6;
+  --panel-border: rgba(143, 220, 198, 0.24);
+  --lane-fill: rgba(0, 0, 0, 0.18);
+  --lane-stroke: rgba(143, 220, 198, 0.24);
+}
+[data-theme="noite"] .lr-diagrama svg {
+  --grid: #33251b;
+  --mask: #221914;
+  --text: #f2e6d0;
+  --text-muted: #dccdb5;
+  --text-dim: #a8957a;
+  --arrow: #a8957a;
+  --arrow-emphasis: #b2d98a;
+  --panel-border: rgba(224, 160, 100, 0.24);
+  --lane-fill: rgba(16, 10, 6, 0.35);
+  --lane-stroke: rgba(224, 160, 100, 0.24);
+  --frontend-fill: rgba(240, 196, 90, 0.14);
+  --frontend-stroke: #f0c45a;
+  --backend-fill: rgba(178, 217, 138, 0.14);
+  --backend-stroke: #b2d98a;
+  --database-fill: rgba(232, 160, 191, 0.15);
+  --database-stroke: #e8a0bf;
+  --cloud-fill: rgba(247, 177, 60, 0.13);
+  --cloud-stroke: #f7b13c;
+  --security-fill: rgba(255, 122, 107, 0.13);
+  --security-stroke: #ff9d8f;
+  --messagebus-fill: rgba(242, 160, 101, 0.13);
+  --messagebus-stroke: #f2a065;
+  --external-fill: rgba(168, 149, 122, 0.2);
+  --external-stroke: #c8b79d;
+}
+
+/* Tabelas: linhas alternadas ajudam a seguir linhas largas. */
+.lr-tabela tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--rf-title) 4%, transparent);
+}
+.lr-tabela td,
+.lr-tabela th {
+  padding: 7px 10px;
+}
+
+/* Marcadores de texto: ++bom++ !!ruim!! ==atenção== */
+.lr-bom,
+.lr-ruim,
+.lr-atencao {
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.lr-bom {
+  color: var(--rf-ok);
+  background: color-mix(in srgb, var(--rf-ok) 12%, transparent);
+}
+.lr-ruim {
+  color: var(--rf-error);
+  background: color-mix(in srgb, var(--rf-error) 12%, transparent);
+}
+.lr-atencao {
+  color: var(--rf-warn);
+  background: color-mix(in srgb, var(--rf-warn) 12%, transparent);
+}
+.lr-pagina .rf-chip {
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* Resumo no topo: conclusão e números-chave em destaque. */
+.lr-resumo {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--rf-accent);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rf-accent) 16%, transparent), transparent 90%);
+  color: var(--rf-title);
+}
+.lr-resumo > :last-child {
+  margin-bottom: 0;
+}
+.lr-resumo strong {
+  color: var(--rf-accent-text);
+}
+
+/* Código: cor da linguagem, números de linha e caminho do arquivo. */
+.lr-codigo {
+  margin: 16px 0;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  background: var(--rf-code-bg);
+  overflow: hidden;
+}
+.lr-codigo figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 12px;
+  font: 12px var(--rf-font-mono);
+  color: var(--rf-secondary);
+  border-bottom: 1px solid var(--rf-border);
+}
+.lr-codigo-rola {
+  overflow-x: auto;
+}
+.lr-pagina table.lr-linhas {
+  width: auto;
+  min-width: 100%;
+  border-collapse: collapse;
+  font: 12.5px/1.6 var(--rf-font-mono);
+  color: var(--rf-body);
+}
+.lr-linhas td {
+  padding: 0 10px;
+  border: 0;
+  white-space: pre;
+  background: none;
+}
+.lr-linhas td.lr-n {
+  width: 1%;
+  text-align: right;
+  color: var(--rf-syn-comment);
+  user-select: none;
+  padding-right: 6px;
+}
+.lr-linhas td.lr-s {
+  width: 1%;
+  padding: 0 4px;
+  user-select: none;
+}
+.lr-linhas tr.add td {
+  background: color-mix(in srgb, var(--rf-ok) 13%, transparent);
+}
+.lr-linhas tr.add td.lr-s {
+  color: var(--rf-ok);
+}
+.lr-linhas tr.del td {
+  background: color-mix(in srgb, var(--rf-error) 13%, transparent);
+}
+.lr-linhas tr.del td.lr-s {
+  color: var(--rf-error);
+}
+
+/* Itens novos desta rodada (linha de tabela, item, parágrafo, opção, código). */
+.lr-novo {
+  box-shadow: inset 3px 0 0 var(--rf-warn);
+  background: color-mix(in srgb, var(--rf-warn) 9%, transparent);
+}
+tr.lr-novo td {
+  background: color-mix(in srgb, var(--rf-warn) 12%, transparent) !important;
+}
+tr.lr-novo td:first-child {
+  box-shadow: inset 3px 0 0 var(--rf-warn);
+}
+tr.lr-novo {
+  box-shadow: none;
+  background: none;
+}
+li.lr-novo,
+p.lr-novo {
+  padding-left: 8px;
+  border-radius: 4px;
+}
+
+/* Escolha única: bolinha de verdade (a múltipla usa o quadrado rf-checkbox). */
+.lr-radio {
+  appearance: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--rf-secondary);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.lr-radio:checked {
+  border-color: var(--rf-accent);
+  box-shadow: var(--rf-glow);
+}
+.lr-radio:checked::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rf-accent), var(--rf-accent-2));
+}
+.lr-radio:focus-visible,
+.lr-opcao .rf-checkbox:focus-visible {
+  outline: 1px solid var(--rf-accent);
+  outline-offset: 2px;
+}
+
+/* IDs citáveis (D1., P1.) no lugar da numeração; com gravidade, na cor dela. */
+.lr-id {
+  font-weight: 700;
+  margin-right: 6px;
+  color: var(--rf-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+.lr-id--error {
+  color: var(--rf-error);
+}
+.lr-id--warn {
+  color: var(--rf-warn);
+}
+.lr-id--ok {
+  color: var(--rf-ok);
+}
+.lr-pagina :is(ol, ul):has(> li > .lr-id:first-child, > li > p:first-child > .lr-id:first-child) {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Células que são só um nível (Alta/Média/Baixa) ganham a cor do nível. */
+td.lr-nivel {
+  font-weight: 600;
+}
+td.lr-nivel--error {
+  color: var(--rf-error);
+}
+td.lr-nivel--warn {
+  color: var(--rf-warn);
+}
+td.lr-nivel--ok {
+  color: var(--rf-ok);
+}
+
+/* Diff lado a lado: antes | depois. */
+.lr-pagina table.lr-lado {
+  width: 100%;
+  table-layout: fixed;
+}
+.lr-lado td.lr-n {
+  width: 3.2em;
+}
+/* Lado a lado não rola: linha longa quebra e continua alinhada com a numeração. */
+.lr-lado td.lr-l {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lr-lado td.lr-n + td.lr-l + td.lr-n {
+  border-left: 1px solid var(--rf-border);
+}
+.lr-lado td.del {
+  background: color-mix(in srgb, var(--rf-error) 13%, transparent);
+}
+.lr-lado td.add {
+  background: color-mix(in srgb, var(--rf-ok) 13%, transparent);
+}
+.lr-lado td.vazio {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--rf-title) 4%, transparent) 6px 12px
+  );
+}
+.lr-linhas td {
+  vertical-align: top;
+}
