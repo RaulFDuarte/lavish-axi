@@ -103,7 +103,7 @@ md.inline.ruler.before("link", "lr_selo", (state, silent) => {
   if (!m || !CHIPS[m[1].toLowerCase()]) return false;
   if (!silent) {
     const token = state.push("html_inline", "", 0);
-    token.content = `<span class="rf-chip rf-chip--${CHIPS[m[1].toLowerCase()]}">${escapeHtml(m[1])}</span>`;
+    token.content = `<span class="rf-chip rf-chip--${CHIPS[m[1].toLowerCase()]}">${m[1].toLowerCase() === "media" ? "média" : escapeHtml(m[1])}</span>`;
   }
   state.pos += m[0].length;
   return true;
