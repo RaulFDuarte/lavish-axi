@@ -66,7 +66,7 @@ function renderDiff(content, lang) {
   let o = 0;
   let n = 0;
   const rows = [];
-  for (let i = 0; i < raw.length;) {
+  for (let i = 0; i < raw.length; ) {
     if (kinds[i] === "ctx") {
       rows.push([
         { n: ++o, html: oldHtml[o - 1], kind: "" },

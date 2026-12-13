@@ -6,7 +6,6 @@
 // Seções que mudaram desde a última versão publicada ganham contorno; na rodada seguinte, somem.
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -19,7 +18,8 @@ import { changes, readState, writeState } from "./state.js";
 
 const run = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const RAFER_CSS = process.env.LAVISH_RAFER_CSS || path.join(homedir(), ".agents/skills/tema-rafer/rafer.css");
+const RAFER_CSS =
+  process.env.LAVISH_RAFER_CSS || fileURLToPath(new URL("../../rafer-ui/rafer-ui.css", import.meta.url));
 
 const USAGE = `Uso: lavish-rafer <pagina.md> [--forcar] [--sem-abrir]
   --forcar     publica mesmo com problemas de layout (use só para falso positivo)

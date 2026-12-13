@@ -1,0 +1,692 @@
+/* ==========================================================================
+   Rafer Theme v1.0
+   Dois temas escuros: "dia" (Fundo do mar) e "noite" (Vela).
+
+   Uso:
+     <html data-theme="dia">      ou  data-theme="noite"
+     <body class="rf">
+       <main class="rf-page"> ...conteúdo... </main>
+     </body>
+
+   Troca automática pelo horário:
+     <script>
+       const h = new Date().getHours();
+       document.documentElement.dataset.theme = (h >= 19 || h < 6) ? 'noite' : 'dia';
+     </script>
+   ========================================================================== */
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css");
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dia"] {
+  /* fundo e superfícies */
+  --rf-bg: linear-gradient(135deg, #152523, #16202b, #1b1c30);
+  --rf-surface: rgba(0, 0, 0, 0.18);
+  --rf-code-bg: rgba(0, 0, 0, 0.32);
+  --rf-border: rgba(143, 220, 198, 0.24);
+
+  /* texto */
+  --rf-title: #e8f2ee;
+  --rf-body: #c9d7d2;
+  --rf-secondary: #8fa3a0;
+
+  /* acento */
+  --rf-accent: #8fdcc6;
+  --rf-accent-2: #8fb4f5;
+  --rf-on-accent: #0c1f1a;
+  --rf-accent-text: #b2e8d8;
+  --rf-glow: 0 0 12px rgba(143, 220, 198, 0.28);
+  --rf-text-glow: 0 0 6px rgba(143, 220, 198, 0.35);
+
+  /* estados */
+  --rf-ok: #8cd9a8;
+  --rf-warn: #f5c451;
+  --rf-error: #ff7a6b;
+  --rf-error-field: #e2675a;
+
+  /* sintaxe */
+  --rf-syn-keyword: #b2e8d8;
+  --rf-syn-function: #8fb4f5;
+  --rf-syn-string: #d4e59a;
+  --rf-syn-number: #f2c38a;
+  --rf-syn-comment: #6e8584;
+
+  /* diff */
+  --rf-diff-added-text: #b4edc8;
+  --rf-diff-removed-text: #ffb0a5;
+  --rf-diff-removed-bg: 14%;
+
+  /* destaque */
+  --rf-highlight: #8fdcc6;
+
+  /* ornamentos */
+  --rf-orn-side: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%22360%22%3E%3Cg stroke=%22%238FB8A2%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%22.78%22%3E%3Cpath stroke-width=%221.3%22 d=%22M18 0 C28 30 8 30 18 60 C28 90 8 90 18 120 C28 150 8 150 18 180 C28 210 8 210 18 240 C28 270 8 270 18 300 C28 330 8 330 18 360%22/%3E%3Cg stroke-width=%22.7%22%3E%3Cpath d=%22M21 18 c6 -1 9 -6 6 -10 c-3 -3 -6 0 -4 2%22/%3E%3Cpath d=%22M15 102 c-6 1 -9 6 -6 10 c3 3 6 0 4 -2%22/%3E%3Cpath d=%22M21 198 c6 1 9 5 7 9 c-2 3 -6 1 -4 -1%22/%3E%3Cpath d=%22M15 282 c-6 1 -9 6 -6 10 c3 3 6 0 4 -2%22/%3E%3Cpath d=%22M21 318 c5 0 8 3 7 7 c-1 4 -6 3 -5 0 c1 -2 4 -2 4 1%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M15 162 C10 163 7 167 9 172%22/%3E%3C/g%3E%3Cg fill=%22%238FB8A2%22 stroke=%22none%22%3E%3Cpath d=%22M18 30 C27 21 35 22 35 26 C33 32 26 33 18 30Z%22/%3E%3Cpath d=%22M18 90 C9 81 1 82 1 86 C3 92 10 93 18 90Z%22/%3E%3Cpath d=%22M18 150 C25 144 31 144 31 147 C30 151 25 152 18 150Z%22/%3E%3Cpath d=%22M18 210 C9 201 1 202 1 206 C3 212 10 213 18 210Z%22/%3E%3Cpath d=%22M18 270 C27 261 35 262 35 266 C33 272 26 273 18 270Z%22/%3E%3Cpath d=%22M18 330 C11 324 5 324 5 327 C6 331 11 332 18 330Z%22/%3E%3Cpath d=%22M15 342 C10 340 8 345 11 347 C13 348 14 345 15 342Z%22/%3E%3Ccircle cx=%2223%22 cy=%2210%22 r=%22.9%22/%3E%3Ccircle cx=%2213%22 cy=%22110%22 r=%22.9%22/%3E%3Ccircle cx=%2224%22 cy=%22206%22 r=%22.9%22/%3E%3Ccircle cx=%2213%22 cy=%22290%22 r=%22.9%22/%3E%3Ccircle cx=%2227%22 cy=%22326%22 r=%22.9%22/%3E%3Ccircle cx=%229%22 cy=%22174%22 r=%221.5%22/%3E%3Ccircle cx=%226%22 cy=%22171.5%22 r=%221.3%22/%3E%3Ccircle cx=%2211.5%22 cy=%22177%22 r=%221.2%22/%3E%3Ccircle cx=%227%22 cy=%22176.5%22 r=%221.1%22/%3E%3C/g%3E%3Cg stroke=%22%231B2A2E%22 stroke-width=%22.6%22%3E%3Cpath d=%22M19 30 C25 25 30 25 34 26%22/%3E%3Cpath d=%22M17 90 C11 85 6 85 2 86%22/%3E%3Cpath d=%22M19 150 C23 148 27 147 30 147%22/%3E%3Cpath d=%22M17 210 C11 205 6 205 2 206%22/%3E%3Cpath d=%22M19 270 C25 265 30 265 34 266%22/%3E%3Cpath d=%22M17 330 C13 328 9 327 6 327%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-side-size: 36px 360px;
+  --rf-orn-cap-top: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2226%22 viewBox=%220 0 36 26%22%3E%3Cg stroke=%22%238FB8A2%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.78%22%3E%3Cpath stroke-width=%221.3%22 d=%22M18 26 C14 16 11 10 15 6 C19 2 26 5 24 10 C22.5 13.5 18 12.5 18.5 9.5 C19 7.5 21.5 8 21 9.5%22/%3E%3Cpath fill=%22%238FB8A2%22 stroke=%22none%22 d=%22M14.5 17 C9 13 4 14 4.5 16.5 C6 19.5 11 19.5 14.5 17Z%22/%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-cap-bottom: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2226%22 viewBox=%220 0 36 26%22%3E%3Cg transform=%22rotate%28180 18 13.0%29%22%3E%3Cg stroke=%22%238FB8A2%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.78%22%3E%3Cpath stroke-width=%221.3%22 d=%22M18 26 C14 16 11 10 15 6 C19 2 26 5 24 10 C22.5 13.5 18 12.5 18.5 9.5 C19 7.5 21.5 8 21 9.5%22/%3E%3Cpath fill=%22%238FB8A2%22 stroke=%22none%22 d=%22M14.5 17 C9 13 4 14 4.5 16.5 C6 19.5 11 19.5 14.5 17Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-cap-height: 26px;
+  --rf-orn-top: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2240%22 viewBox=%220 0 240 40%22%3E%3Cdefs%3E%3Cpath id=%22p%22 d=%22M0 -2 C-4 -7 -3 -14 0 -17 C3 -14 4 -7 0 -2Z%22/%3E%3Cpath id=%22s%22 d=%22M0 -2 C-2 -5 -2 -8 0 -10 C2 -8 2 -5 0 -2Z%22/%3E%3Cg id=%22e%22%3E%3Cg stroke=%22%231B2A2E%22 stroke-width=%22.6%22%3E%3Cuse href=%22%23p%22 transform=%22rotate(45)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(135)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(225)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Cg opacity=%22.75%22 stroke=%22none%22%3E%3Cuse href=%22%23s%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(90)%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(180)%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(270)%22/%3E%3C/g%3E%3Ccircle r=%221.8%22 stroke=%22none%22/%3E%3C/g%3E%3Cg id=%22v%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath stroke-width=%221.2%22 d=%22M104 20 C92 20 88 12 80 12 C70 12 66 22 56 22 C46 22 44 14 36 14 C28 14 26 22 32 24 C36 25 38 20 34 19%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M101 19.4 C94 17 89 8 80 5 C72 3 66 5 62 8 C60 9.5 57.5 8.5 58 6 C58.5 4 61.5 4 61.5 6%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M102 23 C94 28 87 28 78 25.5 c-4 -1 -5 3 -2 4%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M27 18 C20 19 14 17 14 13 C14 10 18 10 18 13%22/%3E%3C/g%3E%3C/defs%3E%3Cg stroke=%22%238FB8A2%22 fill=%22%238FB8A2%22%3E%3Cuse href=%22%23v%22/%3E%3Cuse href=%22%23v%22 transform=%22translate(240 0) scale(-1 1)%22/%3E%3Cg stroke=%22none%22%3E%3Ccircle cx=%2261.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%22178.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%2218%22 cy=%2213%22 r=%22.9%22/%3E%3Ccircle cx=%22222%22 cy=%2213%22 r=%22.9%22/%3E%3C/g%3E%3Cuse href=%22%23e%22 transform=%22translate(120 20)%22/%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-bottom: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2240%22 viewBox=%220 0 240 40%22%3E%3Cdefs%3E%3Cpath id=%22p%22 d=%22M0 -2 C-4 -7 -3 -14 0 -17 C3 -14 4 -7 0 -2Z%22/%3E%3Cpath id=%22s%22 d=%22M0 -2 C-2 -5 -2 -8 0 -10 C2 -8 2 -5 0 -2Z%22/%3E%3Cg id=%22e%22%3E%3Cg stroke=%22%231B2A2E%22 stroke-width=%22.6%22%3E%3Cuse href=%22%23p%22 transform=%22rotate(45)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(135)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(225)%22/%3E%3Cuse href=%22%23p%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Cg opacity=%22.75%22 stroke=%22none%22%3E%3Cuse href=%22%23s%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(90)%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(180)%22/%3E%3Cuse href=%22%23s%22 transform=%22rotate(270)%22/%3E%3C/g%3E%3Ccircle r=%221.8%22 stroke=%22none%22/%3E%3C/g%3E%3Cg id=%22v%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath stroke-width=%221.2%22 d=%22M104 20 C92 20 88 12 80 12 C70 12 66 22 56 22 C46 22 44 14 36 14 C28 14 26 22 32 24 C36 25 38 20 34 19%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M101 19.4 C94 17 89 8 80 5 C72 3 66 5 62 8 C60 9.5 57.5 8.5 58 6 C58.5 4 61.5 4 61.5 6%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M102 23 C94 28 87 28 78 25.5 c-4 -1 -5 3 -2 4%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M27 18 C20 19 14 17 14 13 C14 10 18 10 18 13%22/%3E%3C/g%3E%3C/defs%3E%3Cg stroke=%22%238FB8A2%22 fill=%22%238FB8A2%22 transform=%22translate(0 40) scale(1 -1)%22%3E%3Cuse href=%22%23v%22/%3E%3Cuse href=%22%23v%22 transform=%22translate(240 0) scale(-1 1)%22/%3E%3Cg stroke=%22none%22%3E%3Ccircle cx=%2261.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%22178.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%2218%22 cy=%2213%22 r=%22.9%22/%3E%3Ccircle cx=%22222%22 cy=%2213%22 r=%22.9%22/%3E%3C/g%3E%3Cuse href=%22%23e%22 transform=%22translate(120 20)%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="noite"] {
+  --rf-bg: radial-gradient(ellipse at 15% 8%, #3d2a15, #2a1e17 45%, #1c1514);
+  --rf-surface: rgba(224, 138, 90, 0.07);
+  --rf-code-bg: rgba(16, 10, 6, 0.5);
+  --rf-border: rgba(224, 160, 100, 0.24);
+
+  --rf-title: #f2e6d0;
+  --rf-body: #dccdb5;
+  --rf-secondary: #a8957a;
+
+  --rf-accent: #b2d98a;
+  --rf-accent-2: #f0c45a;
+  --rf-on-accent: #142008;
+  --rf-accent-text: #c4e49e;
+  --rf-glow: 0 0 12px rgba(178, 217, 138, 0.3);
+  --rf-text-glow: 0 0 6px rgba(184, 224, 142, 0.4);
+
+  --rf-ok: #a6d877;
+  --rf-warn: #f7b13c;
+  --rf-error: #ff6e55;
+  --rf-error-field: #de5e48;
+
+  --rf-syn-keyword: #c4e49e;
+  --rf-syn-function: #f0c45a;
+  --rf-syn-string: #e8a87c;
+  --rf-syn-number: #d9a8cc;
+  --rf-syn-comment: #8e7e68;
+
+  --rf-diff-added-text: #cde8a6;
+  --rf-diff-removed-text: #ffc2b4;
+  --rf-diff-removed-bg: 22%;
+
+  --rf-highlight: #f0c45a;
+
+  --rf-orn-side: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%22160%22%3E%3Cdefs%3E%3Cmask id=%22a%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%2236%22 height=%22160%22%3E%3Crect width=%2236%22 height=%22160%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%223.2%22/%3E%3Ccircle cx=%2218%22 cy=%22100%22 r=%223.2%22/%3E%3C/mask%3E%3Cmask id=%22b%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%2236%22 height=%22160%22%3E%3Crect width=%2236%22 height=%22160%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2218%22 cy=%2260%22 r=%223.2%22/%3E%3Ccircle cx=%2218%22 cy=%22140%22 r=%223.2%22/%3E%3C/mask%3E%3C/defs%3E%3Cg stroke=%22%23D2B07A%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%22.78%22%3E%3Cpath mask=%22url(%23a)%22 stroke-width=%221.2%22 d=%22M9 0 C9 20 27 20 27 40 C27 60 9 60 9 80 C9 100 27 100 27 120 C27 140 9 140 9 160%22/%3E%3Cpath mask=%22url(%23b)%22 stroke-width=%221.2%22 d=%22M27 0 C27 20 9 20 9 40 C9 60 27 60 27 80 C27 100 9 100 9 120 C9 140 27 140 27 160%22/%3E%3Cpath d=%22M18 35 L21.5 40 L18 45 L14.5 40Z%22 stroke-width=%22.7%22/%3E%3Ccircle cx=%2218%22 cy=%22120%22 r=%222.4%22 stroke-width=%22.7%22/%3E%3Cg fill=%22%23D2B07A%22 stroke=%22none%22%3E%3Ccircle cx=%2218%22 cy=%220%22 r=%221.5%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%221.2%22/%3E%3Ccircle cx=%2218%22 cy=%22160%22 r=%221.5%22/%3E%3Ccircle cx=%2218%22 cy=%22120%22 r=%22.8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-side-size: 36px 160px;
+  --rf-orn-cap-top: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2216%22 viewBox=%220 0 36 16%22%3E%3Cg stroke=%22%23D2B07A%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.78%22%3E%3Cpath stroke-width=%221.2%22 d=%22M9 16 C9 9 14 5 18 1.5 C22 5 27 9 27 16%22/%3E%3Ccircle cx=%2218%22 cy=%2216%22 r=%221.5%22 fill=%22%23D2B07A%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-cap-bottom: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2216%22 viewBox=%220 0 36 16%22%3E%3Cg transform=%22translate%280 16%29 scale%281 -1%29%22%3E%3Cg stroke=%22%23D2B07A%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.78%22%3E%3Cpath stroke-width=%221.2%22 d=%22M9 16 C9 9 14 5 18 1.5 C22 5 27 9 27 16%22/%3E%3Ccircle cx=%2218%22 cy=%2216%22 r=%221.5%22 fill=%22%23D2B07A%22 stroke=%22none%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-cap-height: 16px;
+  --rf-orn-top: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2240%22 viewBox=%220 0 240 40%22%3E%3Cdefs%3E%3Cg id=%22v%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath stroke-width=%221.2%22 d=%22M104 20 C92 20 88 12 80 12 C70 12 66 22 56 22 C46 22 44 14 36 14 C28 14 26 22 32 24 C36 25 38 20 34 19%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M101 19.4 C94 17 89 8 80 5 C72 3 66 5 62 8 C60 9.5 57.5 8.5 58 6 C58.5 4 61.5 4 61.5 6%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M102 23 C94 28 87 28 78 25.5 c-4 -1 -5 3 -2 4%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M27 18 C20 19 14 17 14 13 C14 10 18 10 18 13%22/%3E%3C/g%3E%3Cmask id=%22k%22 maskUnits=%22userSpaceOnUse%22 x=%22100%22 y=%220%22 width=%2240%22 height=%2240%22%3E%3Crect x=%22100%22 width=%2240%22 height=%2240%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%2220%22 r=%221.8%22/%3E%3C/mask%3E%3C/defs%3E%3Cg stroke=%22%23D2B07A%22 fill=%22%23D2B07A%22%3E%3Cuse href=%22%23v%22/%3E%3Cuse href=%22%23v%22 transform=%22translate(240 0) scale(-1 1)%22/%3E%3Cg stroke=%22none%22%3E%3Ccircle cx=%2261.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%22178.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%2218%22 cy=%2213%22 r=%22.9%22/%3E%3Ccircle cx=%22222%22 cy=%2213%22 r=%22.9%22/%3E%3C/g%3E%3Cg transform=%22translate(120 20)%22 fill=%22none%22 stroke-width=%22.9%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M-3.5 -3.5 C-1.5 -1 1.5 1 3.5 3.5%22/%3E%3Cg mask=%22url(%23k)%22 transform=%22translate(-120 -20)%22%3E%3Cpath transform=%22translate(120 20)%22 d=%22M-3.5 3.5 C-1.5 1 1.5 -1 3.5 -3.5%22/%3E%3C/g%3E%3Cpath d=%22M-3.5 -3.5 C-7 -8 -3.5 -14 0 -11.5 C3.5 -14 7 -8 3.5 -3.5%22/%3E%3Cpath d=%22M-3.5 3.5 C-7 8 -3.5 14 0 11.5 C3.5 14 7 8 3.5 3.5%22/%3E%3Cpath d=%22M-3.5 -3.5 C-8 -7 -14 -3.5 -11.5 0 C-14 3.5 -8 7 -3.5 3.5%22/%3E%3Cpath d=%22M3.5 -3.5 C8 -7 14 -3.5 11.5 0 C14 3.5 8 7 3.5 3.5%22/%3E%3Cg fill=%22%23D2B07A%22 stroke=%22none%22%3E%3Ccircle cy=%22-11.5%22 r=%22.7%22/%3E%3Ccircle cy=%2211.5%22 r=%22.7%22/%3E%3Ccircle cx=%22-11.5%22 r=%22.7%22/%3E%3Ccircle cx=%2211.5%22 r=%22.7%22/%3E%3C/g%3E%3Cpath stroke-width=%221.2%22 d=%22M-16 0 L-12 0 M12 0 L16 0%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --rf-orn-bottom: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2240%22 viewBox=%220 0 240 40%22%3E%3Cdefs%3E%3Cg id=%22v%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath stroke-width=%221.2%22 d=%22M104 20 C92 20 88 12 80 12 C70 12 66 22 56 22 C46 22 44 14 36 14 C28 14 26 22 32 24 C36 25 38 20 34 19%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M101 19.4 C94 17 89 8 80 5 C72 3 66 5 62 8 C60 9.5 57.5 8.5 58 6 C58.5 4 61.5 4 61.5 6%22/%3E%3Cpath stroke-width=%22.7%22 d=%22M102 23 C94 28 87 28 78 25.5 c-4 -1 -5 3 -2 4%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M27 18 C20 19 14 17 14 13 C14 10 18 10 18 13%22/%3E%3C/g%3E%3Cmask id=%22k%22 maskUnits=%22userSpaceOnUse%22 x=%22100%22 y=%220%22 width=%2240%22 height=%2240%22%3E%3Crect x=%22100%22 width=%2240%22 height=%2240%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%2220%22 r=%221.8%22/%3E%3C/mask%3E%3C/defs%3E%3Cg stroke=%22%23D2B07A%22 fill=%22%23D2B07A%22 transform=%22translate(0 40) scale(1 -1)%22%3E%3Cuse href=%22%23v%22/%3E%3Cuse href=%22%23v%22 transform=%22translate(240 0) scale(-1 1)%22/%3E%3Cg stroke=%22none%22%3E%3Ccircle cx=%2261.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%22178.5%22 cy=%226.2%22 r=%22.9%22/%3E%3Ccircle cx=%2218%22 cy=%2213%22 r=%22.9%22/%3E%3Ccircle cx=%22222%22 cy=%2213%22 r=%22.9%22/%3E%3C/g%3E%3Cg transform=%22translate(120 20)%22 fill=%22none%22 stroke-width=%22.9%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M-3.5 -3.5 C-1.5 -1 1.5 1 3.5 3.5%22/%3E%3Cg mask=%22url(%23k)%22 transform=%22translate(-120 -20)%22%3E%3Cpath transform=%22translate(120 20)%22 d=%22M-3.5 3.5 C-1.5 1 1.5 -1 3.5 -3.5%22/%3E%3C/g%3E%3Cpath d=%22M-3.5 -3.5 C-7 -8 -3.5 -14 0 -11.5 C3.5 -14 7 -8 3.5 -3.5%22/%3E%3Cpath d=%22M-3.5 3.5 C-7 8 -3.5 14 0 11.5 C3.5 14 7 8 3.5 3.5%22/%3E%3Cpath d=%22M-3.5 -3.5 C-8 -7 -14 -3.5 -11.5 0 C-14 3.5 -8 7 -3.5 3.5%22/%3E%3Cpath d=%22M3.5 -3.5 C8 -7 14 -3.5 11.5 0 C14 3.5 8 7 3.5 3.5%22/%3E%3Cg fill=%22%23D2B07A%22 stroke=%22none%22%3E%3Ccircle cy=%22-11.5%22 r=%22.7%22/%3E%3Ccircle cy=%2211.5%22 r=%22.7%22/%3E%3Ccircle cx=%22-11.5%22 r=%22.7%22/%3E%3Ccircle cx=%2211.5%22 r=%22.7%22/%3E%3C/g%3E%3Cpath stroke-width=%221.2%22 d=%22M-16 0 L-12 0 M12 0 L16 0%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* comuns aos dois temas */
+:root {
+  --rf-font-title: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --rf-font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rf-font-mono: "Hack Nerd Font", "Hack", ui-monospace, monospace;
+  --rf-radius: 8px;
+  --rf-radius-lg: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base e moldura
+   -------------------------------------------------------------------------- */
+.rf {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--rf-bg) fixed;
+  color: var(--rf-body);
+  font: 14px/1.7 var(--rf-font-ui);
+}
+.rf::selection,
+.rf *::selection {
+  background: color-mix(in srgb, var(--rf-accent) 30%, transparent);
+}
+
+/* laterais: correm de ponta a ponta, fixas na tela */
+.rf::before,
+.rf::after {
+  content: "";
+  position: fixed;
+  top: 16px;
+  bottom: 16px;
+  width: 36px;
+  box-sizing: border-box;
+  /* pontas desenhadas nos extremos; o meio repete em ladrilhos inteiros (round) e encaixa nelas */
+  padding: var(--rf-orn-cap-height) 0;
+  background-image: var(--rf-orn-cap-top), var(--rf-orn-cap-bottom), var(--rf-orn-side);
+  background-size:
+    36px var(--rf-orn-cap-height),
+    36px var(--rf-orn-cap-height),
+    var(--rf-orn-side-size);
+  background-position:
+    center top,
+    center bottom,
+    center top;
+  background-repeat: no-repeat, no-repeat, round;
+  background-origin: border-box, border-box, content-box;
+  background-clip: border-box, border-box, content-box;
+  pointer-events: none;
+  z-index: 0;
+}
+.rf::before {
+  left: 6px;
+}
+.rf::after {
+  right: 6px;
+  transform: scaleX(-1);
+}
+
+/* página: volutas e emblema no topo e no rodapé */
+.rf-page {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 64px 64px 72px;
+}
+.rf-page::before,
+.rf-page::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 240px;
+  height: 40px;
+  margin-left: -120px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  animation: rf-emblem 8s ease-in-out infinite;
+}
+.rf-page::before {
+  top: 12px;
+  background-image: var(--rf-orn-top);
+}
+.rf-page::after {
+  bottom: 12px;
+  background-image: var(--rf-orn-bottom);
+}
+
+/* --------------------------------------------------------------------------
+   3. Tipografia
+   -------------------------------------------------------------------------- */
+.rf h1,
+.rf-title {
+  font: 500 26px/1.25 var(--rf-font-title);
+  color: var(--rf-title);
+  margin: 0 0 0.4em;
+}
+.rf h2,
+.rf-subtitle {
+  font: 500 18px/1.35 var(--rf-font-ui);
+  color: var(--rf-title);
+  margin: 1.4em 0 0.4em;
+}
+.rf h3,
+.rf-label {
+  font: 500 13px/1.4 var(--rf-font-ui);
+  letter-spacing: 0.03em;
+  color: var(--rf-accent-text);
+  text-shadow: var(--rf-text-glow);
+  margin: 1.2em 0 0.3em;
+}
+.rf p {
+  margin: 0 0 0.8em;
+}
+.rf-secondary {
+  color: var(--rf-secondary);
+  font-size: 12px;
+}
+
+.rf a {
+  color: transparent;
+  background: linear-gradient(100deg, var(--rf-accent-text) 40%, #fff 50%, var(--rf-accent-text) 60%) 100% 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--rf-accent-text) 45%, transparent);
+  text-underline-offset: 3px;
+  transition: background-position 0.9s ease;
+}
+.rf a:hover {
+  background-position: -50% 0;
+}
+
+.rf :not(pre) > code {
+  font: 12px var(--rf-font-mono);
+  background: var(--rf-code-bg);
+  color: var(--rf-syn-function);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.rf blockquote {
+  margin: 1em 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--rf-accent);
+  font: italic 15px/1.6 var(--rf-font-title);
+}
+
+/* --------------------------------------------------------------------------
+   4. Botões
+   -------------------------------------------------------------------------- */
+.rf-btn {
+  position: relative;
+  overflow: hidden;
+  font: 500 12px/1 var(--rf-font-ui);
+  padding: 8px 14px;
+  border-radius: var(--rf-radius);
+  border: 0.5px solid transparent;
+  cursor: pointer;
+}
+.rf-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.rf-btn:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+.rf-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--rf-accent),
+    var(--rf-glow);
+}
+
+.rf-btn--primary {
+  background: linear-gradient(120deg, var(--rf-accent), var(--rf-accent-2));
+  color: var(--rf-on-accent);
+  box-shadow: var(--rf-glow);
+}
+.rf-btn--secondary {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--rf-accent) 22%, transparent),
+    color-mix(in srgb, var(--rf-accent-2) 10%, transparent)
+  );
+  color: var(--rf-accent-text);
+  border-color: var(--rf-border);
+}
+.rf-btn--ghost {
+  background: transparent;
+  color: var(--rf-accent-text);
+}
+.rf-btn--danger {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--rf-error) 26%, transparent),
+    color-mix(in srgb, var(--rf-error) 8%, transparent)
+  );
+  color: var(--rf-error);
+  border-color: color-mix(in srgb, var(--rf-error) 50%, transparent);
+}
+.rf-btn:disabled {
+  background: transparent;
+  color: var(--rf-secondary);
+  border-color: var(--rf-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.rf-btn:disabled::after {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Abas
+   -------------------------------------------------------------------------- */
+.rf-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 0.5px solid var(--rf-border);
+}
+.rf-tab {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--rf-secondary);
+  cursor: pointer;
+}
+.rf-tab--active {
+  color: var(--rf-title);
+  box-shadow: inset 0 -2px var(--rf-accent);
+}
+
+/* --------------------------------------------------------------------------
+   6. Superfície e formulários
+   -------------------------------------------------------------------------- */
+.rf-surface {
+  background: var(--rf-surface);
+  border: 0.5px solid var(--rf-border);
+  border-radius: var(--rf-radius-lg);
+  padding: 12px 14px;
+}
+
+.rf-input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  font: 12px var(--rf-font-ui);
+  background: var(--rf-code-bg);
+  color: var(--rf-body);
+  border: 0.5px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+.rf-input::placeholder {
+  color: var(--rf-secondary);
+}
+textarea.rf-input {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+.rf-input:focus {
+  outline: none;
+  border-color: var(--rf-accent);
+  box-shadow:
+    0 0 0 1px var(--rf-accent),
+    var(--rf-glow);
+}
+.rf-input--error {
+  border-color: var(--rf-error-field);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rf-error-field) 45%, transparent);
+}
+.rf-field-error {
+  color: var(--rf-error-field);
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+/* toggle: <span class="rf-toggle" aria-checked="true"> */
+.rf-toggle {
+  display: inline-block;
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--rf-border);
+}
+.rf-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--rf-secondary);
+}
+.rf-toggle[aria-checked="true"] {
+  background: linear-gradient(90deg, var(--rf-accent), var(--rf-accent-2));
+  box-shadow: var(--rf-glow);
+}
+.rf-toggle[aria-checked="true"]::after {
+  left: auto;
+  right: 2px;
+  background: var(--rf-on-accent);
+}
+
+.rf-checkbox {
+  appearance: none;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 0.5px solid var(--rf-secondary);
+  display: inline-grid;
+  place-content: center;
+}
+.rf-checkbox:checked {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--rf-accent), var(--rf-accent-2));
+}
+.rf-checkbox:checked::after {
+  content: "✓";
+  font-size: 10px;
+  color: var(--rf-on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   7. Chips e alertas
+   -------------------------------------------------------------------------- */
+.rf-chip {
+  --c: var(--rf-secondary);
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--c);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--c) 26%, transparent),
+    color-mix(in srgb, var(--c) 6%, transparent)
+  );
+  border: 0.5px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.rf-chip--ok {
+  --c: var(--rf-ok);
+}
+.rf-chip--warn {
+  --c: var(--rf-warn);
+}
+.rf-chip--error {
+  --c: var(--rf-error);
+  font-weight: 500;
+}
+
+.rf-alert {
+  --c: var(--rf-ok);
+  color: var(--c);
+  font-size: 12px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-left: 2px solid var(--c);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 24%, transparent), transparent 85%);
+}
+.rf-alert--warn {
+  --c: var(--rf-warn);
+}
+.rf-alert--error {
+  --c: var(--rf-error);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   8. Progresso
+   -------------------------------------------------------------------------- */
+.rf-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rf-code-bg);
+  overflow: hidden;
+}
+.rf-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--rf-accent-2), var(--rf-accent));
+  box-shadow: var(--rf-glow);
+  animation: rf-breathe 5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   9. Tabela
+   -------------------------------------------------------------------------- */
+.rf table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.rf th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--rf-secondary);
+  padding: 6px 4px;
+  border-bottom: 0.5px solid var(--rf-border);
+}
+.rf td {
+  padding: 6px 4px;
+  border-bottom: 0.5px solid color-mix(in srgb, var(--rf-border) 50%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   10. Código e sintaxe
+   Classes compatíveis com highlight.js (hljs-*) e classes próprias (rf-*).
+   -------------------------------------------------------------------------- */
+.rf pre {
+  font: 12px/1.65 var(--rf-font-mono);
+  background: var(--rf-code-bg);
+  color: var(--rf-body);
+  padding: 10px 12px;
+  border-radius: var(--rf-radius);
+  overflow-x: auto;
+}
+.rf .hljs-keyword,
+.rf .rf-kw {
+  color: var(--rf-syn-keyword);
+  text-shadow: var(--rf-text-glow);
+}
+.rf .hljs-title,
+.rf .hljs-built_in,
+.rf .rf-fn {
+  color: var(--rf-syn-function);
+}
+.rf .hljs-string,
+.rf .rf-str {
+  color: var(--rf-syn-string);
+}
+.rf .hljs-number,
+.rf .rf-num {
+  color: var(--rf-syn-number);
+}
+.rf .hljs-comment,
+.rf .rf-cm {
+  color: var(--rf-syn-comment);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   11. Diff
+   -------------------------------------------------------------------------- */
+.rf-diff {
+  font: 12px/1.65 var(--rf-font-mono);
+  background: var(--rf-code-bg);
+  border-radius: var(--rf-radius);
+  overflow: hidden;
+}
+.rf-diff > div {
+  padding: 0 12px;
+  white-space: pre;
+}
+.rf-diff .add {
+  background: color-mix(in srgb, var(--rf-ok) 14%, transparent);
+  color: var(--rf-diff-added-text);
+  box-shadow: inset 2px 0 var(--rf-ok);
+}
+.rf-diff .del {
+  background: color-mix(in srgb, var(--rf-error) var(--rf-diff-removed-bg), transparent);
+  color: var(--rf-diff-removed-text);
+  box-shadow: inset 2px 0 var(--rf-error);
+}
+.rf-diff .mod {
+  background: color-mix(in srgb, var(--rf-warn) 10%, transparent);
+  box-shadow: inset 2px 0 var(--rf-warn);
+}
+
+/* --------------------------------------------------------------------------
+   12. Destaque
+   -------------------------------------------------------------------------- */
+.rf-highlight {
+  background: color-mix(in srgb, var(--rf-highlight) 9%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--rf-highlight) 35%, transparent);
+  border-radius: var(--rf-radius-lg);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  animation: rf-halo 7s ease-in-out infinite;
+}
+.rf-highlight > strong:first-child {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  color: var(--rf-highlight);
+  text-shadow: var(--rf-text-glow);
+}
+
+/* --------------------------------------------------------------------------
+   13. Animações
+   -------------------------------------------------------------------------- */
+@keyframes rf-breathe {
+  0%,
+  100% {
+    filter: brightness(0.92);
+  }
+  50% {
+    filter: brightness(1.12);
+  }
+}
+@keyframes rf-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 22px -4px color-mix(in srgb, var(--rf-highlight) 35%, transparent);
+  }
+}
+@keyframes rf-emblem {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf *,
+  .rf *::before,
+  .rf *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* telas estreitas: ornamentos laterais somem para dar espaço ao texto */
+@media (max-width: 640px) {
+  .rf::before,
+  .rf::after {
+    display: none;
+  }
+  .rf-page {
+    padding: 60px 20px 68px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Barras de rolagem: finas, na cor da borda, sem trilho claro.
+   -------------------------------------------------------------------------- */
+html:has(> body.rf),
+.rf,
+.rf * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--rf-secondary) 55%, transparent) transparent;
+}
+html:has(> body.rf)::-webkit-scrollbar,
+.rf ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.rf ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rf ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--rf-secondary) 45%, transparent);
+  border-radius: 8px;
+}
+.rf ::-webkit-scrollbar-thumb:hover {
+  background: var(--rf-secondary);
+}
+.rf ::-webkit-scrollbar-corner {
+  background: transparent;
+}

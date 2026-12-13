@@ -11,3 +11,7 @@ plugin.json
 .claude/settings.local.json
 # Canonical two-line @AGENTS.md pointer; prettier would add a blank line.
 CLAUDE.md
+
+# Fork rafer: prompts e fixtures do gerador mantêm a formatação escrita à mão.
+lavish-rafer/skill/
+lavish-rafer/test/fixtures/
