@@ -232,3 +232,8 @@ figcaption {
   --external-fill: rgba(168, 149, 122, 0.2);
   --external-stroke: #c8b79d;
 }
+
+/* Escolha única com bolinha, múltipla com quadrado. */
+.lr-opcao input[type="radio"].rf-checkbox {
+  border-radius: 50%;
+}
