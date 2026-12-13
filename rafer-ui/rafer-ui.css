@@ -15,11 +15,27 @@
      </script>
    ========================================================================== */
 
-@import url("https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css");
-
 /* --------------------------------------------------------------------------
    1. Tokens
    -------------------------------------------------------------------------- */
+/* Hack Nerd Font embutida (fonts/, licença em fonts/LICENSE.md): o código sai igual em qualquer máquina. */
+@font-face {
+  font-family: "Hack Nerd Font";
+  src:
+    local("Hack Nerd Font"),
+    url("fonts/HackNerdFont-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hack Nerd Font";
+  src:
+    local("Hack Nerd Font Bold"),
+    url("fonts/HackNerdFont-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root,
 [data-theme="dia"] {
   /* fundo e superfícies */

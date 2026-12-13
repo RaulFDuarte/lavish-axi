@@ -1,5 +1,5 @@
-/* Estrutura fixa das páginas lavish-rafer, por cima do rafer.css. Uma coluna de texto legível;
-   diagramas, quadros e tabelas saem da coluna e usam a largura útil da janela. */
+/* Estrutura fixa das páginas lavish-rafer, por cima do rafer.css. Uma coluna só, na largura útil da
+   janela: texto, diagramas, quadros e código ocupam a mesma faixa horizontal. */
 html,
 body {
   min-height: 100%;
@@ -10,18 +10,14 @@ body {
   box-sizing: border-box;
 }
 .lr-pagina {
-  max-width: 860px;
+  max-width: 1400px;
+  padding-inline: 70px;
 }
 .lr-pagina > * {
   min-width: 0;
 }
 
 .lr-largo {
-  position: relative;
-  left: 50%;
-  width: min(1400px, calc(100vw - 140px));
-  max-width: none;
-  transform: translateX(-50%);
   margin: 18px 0;
 }
 .lr-tabela {
@@ -78,13 +74,16 @@ figcaption {
 }
 .lr-selo {
   position: absolute;
-  top: -22px;
-  right: -6px;
+  z-index: 1;
+  top: -10px;
+  right: 16px;
+  transform: translateY(-50%);
   font-size: 11px;
+  line-height: 16px;
   padding: 0 8px;
   border-radius: 999px;
   color: var(--rf-warn);
-  background: color-mix(in srgb, var(--rf-warn) 14%, transparent);
+  background: color-mix(in srgb, var(--rf-warn) 16%, #1a1512);
   border: 1px solid color-mix(in srgb, var(--rf-warn) 45%, transparent);
 }
 
@@ -184,11 +183,14 @@ figcaption {
 }
 
 @media (max-width: 700px) {
-  .lr-largo {
-    width: calc(100vw - 40px);
+  .lr-pagina {
+    padding-inline: 20px;
   }
   .lr-secao.lr-mudou {
     outline-offset: 6px;
+  }
+  .lr-selo {
+    top: -6px;
   }
 }
 
@@ -252,15 +254,15 @@ figcaption {
 }
 .lr-bom {
   color: var(--rf-ok);
-  background: color-mix(in srgb, var(--rf-ok) 12%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rf-ok) 24%, transparent), transparent);
 }
 .lr-ruim {
   color: var(--rf-error);
-  background: color-mix(in srgb, var(--rf-error) 12%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rf-error) 24%, transparent), transparent);
 }
 .lr-atencao {
   color: var(--rf-warn);
-  background: color-mix(in srgb, var(--rf-warn) 12%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rf-warn) 24%, transparent), transparent);
 }
 .lr-pagina .rf-chip {
   margin-right: 6px;

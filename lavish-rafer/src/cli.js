@@ -5,7 +5,7 @@
 // <pagina>.html ao lado (o Lavish recarrega sozinho). Na primeira vez abre a sessão no Lavish.
 // Seções que mudaram desde a última versão publicada ganham contorno; na rodada seguinte, somem.
 import { execFile } from "node:child_process";
-import { copyFile, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -59,6 +59,12 @@ async function main(argv) {
 
   await mkdir(path.join(dir, ASSET_DIR), { recursive: true });
   await copyFile(RAFER_CSS, path.join(dir, ASSET_DIR, "rafer.css"));
+  // Fontes ao lado do tema (fonts/); um tema próprio via LAVISH_RAFER_CSS pode não ter.
+  await cp(path.join(path.dirname(RAFER_CSS), "fonts"), path.join(dir, ASSET_DIR, "fonts"), { recursive: true }).catch(
+    (error) => {
+      if (error.code !== "ENOENT") throw error;
+    },
+  );
   for (const asset of ["pagina.css", "runtime.js"]) {
     await copyFile(path.join(HERE, "../assets", asset), path.join(dir, ASSET_DIR, asset));
   }

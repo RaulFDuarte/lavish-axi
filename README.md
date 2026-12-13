@@ -28,9 +28,21 @@ Fork do [kunchenguid/lavish-axi](https://github.com/kunchenguid/lavish-axi), reb
   - checagem de layout (desktop e celular) antes de publicar.
 - [`lavish-rafer/skill/`](lavish-rafer/skill/): skill `lavish` curta que substitui os playbooks do upstream, com modelos de diagrama já validados.
 
+## Instalação
+
+```sh
+git clone https://github.com/RaulFDuarte/lavish-axi.git && cd lavish-axi
+npm install && npm link                      # comando lavish-axi (este fork, não o do npm)
+(cd lavish-rafer && npm ci && npm link)      # comando lavish-rafer
+npx skills add tt-a1i/archify -g             # diagramas
+mkdir -p ~/.agents/skills && cp -r lavish-rafer/skill ~/.agents/skills/lavish
+```
+
+Use `npm link`, não `npm install -g .`: o lavish-rafer lê o tema em `../rafer-ui/` e uma cópia global perde esse caminho. Não use `npx skills add RaulFDuarte/lavish-axi`: ele instala a skill do upstream, não a deste fork. Se o seu agente lê skills de outra pasta (ex.: `~/.claude/skills`), copie para lá.
+
 ## Requisitos do lavish-rafer
 
-- Node 22 ou mais novo, e `npm ci` dentro de `lavish-rafer/`.
+- Node 22 ou mais novo.
 - Google Chrome ou Chromium, usado na checagem de layout e na extração dos diagramas. O caminho padrão é `/usr/bin/google-chrome`; para outro, use `LAVISH_RAFER_CHROME`.
 - [archify](https://github.com/tt-a1i/archify), obrigatório para os blocos `::: diagrama`. Ele valida a spec e desenha o diagrama, e o lavish-rafer embute o SVG na página com cada nó anotável. Instale como skill de agente: `npx skills add tt-a1i/archify -g`. O caminho padrão é `~/.agents/skills/archify/bin/archify.mjs`; para outro, use `LAVISH_RAFER_ARCHIFY`. Sem ele, o resto da página funciona normalmente.
 

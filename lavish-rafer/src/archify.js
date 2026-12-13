@@ -2,7 +2,7 @@
 // SVG, com o CSS que ele usa escopado ao diagrama, ids prefixados (vários diagramas por página) e
 // cada nó e seta marcados com data-lavish-node, para o fork do Lavish anotar bloco a bloco.
 import { execFile } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -19,11 +19,26 @@ export async function renderArchify({ id, type, specPath }) {
   const dir = await mkdtemp(path.join(tmpdir(), "lavish-rafer-"));
   const out = path.join(dir, "diagrama.html");
   try {
+    // O archify 3 exige meta.output relativo ao cwd na própria spec; a cópia aponta para a pasta temporária.
+    let spec;
     try {
-      await run(process.execPath, [ARCHIFY, "deliver", type, specPath, out, "--quality", "showcase", "--json"], {
-        timeout: 120_000,
-        maxBuffer: 16 * 1024 * 1024,
-      });
+      spec = JSON.parse(await readFile(specPath, "utf8"));
+    } catch (error) {
+      throw new Error(`diagrama "${id}": spec inválida em ${specPath}: ${error.message}`);
+    }
+    spec.meta = { ...spec.meta, output: "diagrama.html" };
+    const specCopy = path.join(dir, "spec.json");
+    await writeFile(specCopy, JSON.stringify(spec));
+    try {
+      await run(
+        process.execPath,
+        [ARCHIFY, "deliver", type, specCopy, "diagrama.html", "--quality", "showcase", "--json"],
+        {
+          cwd: dir,
+          timeout: 120_000,
+          maxBuffer: 16 * 1024 * 1024,
+        },
+      );
     } catch (error) {
       const detail = String(error.stdout || error.stderr || error.message).slice(0, 4000);
       throw new Error(`diagrama "${id}" reprovado pelo archify (corrija ${specPath}):\n${detail}`);
