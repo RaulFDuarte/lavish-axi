@@ -233,11 +233,6 @@ figcaption {
   --external-stroke: #c8b79d;
 }
 
-/* Escolha única com bolinha, múltipla com quadrado. */
-.lr-opcao input[type="radio"].rf-checkbox {
-  border-radius: 50%;
-}
-
 /* Tabelas: linhas alternadas ajudam a seguir linhas largas. */
 .lr-tabela tbody tr:nth-child(even) td {
   background: color-mix(in srgb, var(--rf-title) 4%, transparent);
@@ -366,4 +361,98 @@ li.lr-novo,
 p.lr-novo {
   padding-left: 8px;
   border-radius: 4px;
+}
+
+/* Escolha única: bolinha de verdade (a múltipla usa o quadrado rf-checkbox). */
+.lr-radio {
+  appearance: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--rf-secondary);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.lr-radio:checked {
+  border-color: var(--rf-accent);
+  box-shadow: var(--rf-glow);
+}
+.lr-radio:checked::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rf-accent), var(--rf-accent-2));
+}
+.lr-radio:focus-visible,
+.lr-opcao .rf-checkbox:focus-visible {
+  outline: 1px solid var(--rf-accent);
+  outline-offset: 2px;
+}
+
+/* IDs citáveis (D1., P1.) no lugar da numeração; com gravidade, na cor dela. */
+.lr-id {
+  font-weight: 700;
+  margin-right: 6px;
+  color: var(--rf-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+.lr-id--error {
+  color: var(--rf-error);
+}
+.lr-id--warn {
+  color: var(--rf-warn);
+}
+.lr-id--ok {
+  color: var(--rf-ok);
+}
+.lr-pagina :is(ol, ul):has(> li > .lr-id:first-child, > li > p:first-child > .lr-id:first-child) {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Células que são só um nível (Alta/Média/Baixa) ganham a cor do nível. */
+td.lr-nivel {
+  font-weight: 600;
+}
+td.lr-nivel--error {
+  color: var(--rf-error);
+}
+td.lr-nivel--warn {
+  color: var(--rf-warn);
+}
+td.lr-nivel--ok {
+  color: var(--rf-ok);
+}
+
+/* Diff lado a lado: antes | depois. */
+.lr-pagina table.lr-lado {
+  width: 100%;
+  table-layout: fixed;
+}
+.lr-lado td.lr-n {
+  width: 3.2em;
+}
+/* Lado a lado não rola: linha longa quebra e continua alinhada com a numeração. */
+.lr-lado td.lr-l {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lr-lado td.lr-n + td.lr-l + td.lr-n {
+  border-left: 1px solid var(--rf-border);
+}
+.lr-lado td.del {
+  background: color-mix(in srgb, var(--rf-error) 13%, transparent);
+}
+.lr-lado td.add {
+  background: color-mix(in srgb, var(--rf-ok) 13%, transparent);
+}
+.lr-lado td.vazio {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--rf-title) 4%, transparent) 6px 12px
+  );
 }

@@ -104,7 +104,7 @@ function renderChoice(block, novas) {
   const options = block.options
     .map(
       (o) =>
-        `<label class="lr-opcao${novas?.has(`${o.label}: ${o.description}`.trim()) ? " lr-novo" : ""}"><input class="rf-checkbox" type="${multiple ? "checkbox" : "radio"}" name="${block.id}" value="${escapeHtml(o.label)}"><span><b>${md.renderInline(o.label)}</b>${o.description ? ` <span class="lr-desc">${md.renderInline(o.description)}</span>` : ""}</span></label>`,
+        `<label class="lr-opcao${novas?.has(`${o.label}: ${o.description}`.trim()) ? " lr-novo" : ""}"><input class="${multiple ? "rf-checkbox" : "lr-radio"}" type="${multiple ? "checkbox" : "radio"}" name="${block.id}" value="${escapeHtml(o.label)}"><span><b>${md.renderInline(o.label)}</b>${o.description ? ` <span class="lr-desc">${md.renderInline(o.description)}</span>` : ""}</span></label>`,
     )
     .join("\n");
   return `<fieldset class="rf-surface lr-pergunta" id="${block.id}" data-lavish-question="${block.id}">

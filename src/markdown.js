@@ -56,23 +56,41 @@ function renderCode(content, lang) {
   return `<table class="lr-linhas hljs">${rows}</table>`;
 }
 
+// Diff lado a lado: antes à esquerda, depois à direita; remoções e adições vizinhas ficam pareadas.
 function renderDiff(content, lang) {
   const raw = content.replace(/\n$/, "").split("\n");
-  const marks = raw.map((l) => (l.startsWith("+") ? "add" : l.startsWith("-") ? "del" : ""));
-  const code = raw.map((l) => (/^[+\- ]/.test(l) ? l.slice(1) : l)).join("\n");
-  const lines = highlightLines(code + "\n", lang);
-  let oldN = 0;
-  let newN = 0;
-  const rows = lines
-    .map((line, i) => {
-      const kind = marks[i];
-      const o = kind === "add" ? "" : ++oldN;
-      const n = kind === "del" ? "" : ++newN;
-      const sign = kind === "add" ? "+" : kind === "del" ? "−" : " ";
-      return `<tr class="${kind}"><td class="lr-n">${o}</td><td class="lr-n">${n}</td><td class="lr-s">${sign}</td><td class="lr-l">${line || " "}</td></tr>`;
-    })
-    .join("");
-  return `<table class="lr-linhas hljs">${rows}</table>`;
+  const kinds = raw.map((l) => (l.startsWith("+") ? "add" : l.startsWith("-") ? "del" : "ctx"));
+  const code = raw.map((l) => (/^[+\- ]/.test(l) ? l.slice(1) : l));
+  const oldHtml = highlightLines(code.filter((_, i) => kinds[i] !== "add").join("\n") + "\n", lang);
+  const newHtml = highlightLines(code.filter((_, i) => kinds[i] !== "del").join("\n") + "\n", lang);
+  let o = 0;
+  let n = 0;
+  const rows = [];
+  for (let i = 0; i < raw.length;) {
+    if (kinds[i] === "ctx") {
+      rows.push([
+        { n: ++o, html: oldHtml[o - 1], kind: "" },
+        { n: ++n, html: newHtml[n - 1], kind: "" },
+      ]);
+      i++;
+      continue;
+    }
+    const dels = [];
+    const adds = [];
+    while (i < raw.length && kinds[i] === "del") dels.push(i++);
+    while (i < raw.length && kinds[i] === "add") adds.push(i++);
+    for (let k = 0; k < Math.max(dels.length, adds.length); k++) {
+      rows.push([
+        k < dels.length ? { n: ++o, html: oldHtml[o - 1], kind: "del" } : null,
+        k < adds.length ? { n: ++n, html: newHtml[n - 1], kind: "add" } : null,
+      ]);
+    }
+  }
+  const cell = (c) =>
+    c
+      ? `<td class="lr-n${c.kind ? ` ${c.kind}` : ""}">${c.n}</td><td class="lr-l${c.kind ? ` ${c.kind}` : ""}">${c.html || " "}</td>`
+      : '<td class="lr-n vazio"></td><td class="lr-l vazio"></td>';
+  return `<table class="lr-linhas lr-lado hljs">${rows.map(([l, r]) => `<tr>${cell(l)}${cell(r)}</tr>`).join("")}</table>`;
 }
 
 // ---- Marcadores no texto ----
@@ -107,6 +125,41 @@ md.inline.ruler.before("link", "lr_selo", (state, silent) => {
   }
   state.pos += m[0].length;
   return true;
+});
+
+// IDs citáveis no início de itens: [#D1] neutro, [#P1 alta] na cor da gravidade.
+md.inline.ruler.before("link", "lr_id", (state, silent) => {
+  const m = /^\[#([A-Za-z]{1,3}\d{1,3})(?:\s+([a-zé]+))?\]/i.exec(state.src.slice(state.pos));
+  if (!m) return false;
+  const level = m[2] ? CHIPS[m[2].toLowerCase()] : "";
+  if (m[2] && !level) return false;
+  if (!silent) {
+    const token = state.push("html_inline", "", 0);
+    token.content = `<span class="lr-id${level ? ` lr-id--${level}` : ""}"${m[2] ? ` title="${escapeHtml(m[2])}"` : ""}>${escapeHtml(m[1].toUpperCase())}.</span>`;
+  }
+  state.pos += m[0].length;
+  return true;
+});
+
+// Células de tabela que são só um nível (Alta, Médio, Baixa...) ganham a cor do nível.
+const LEVEL_CELL = {
+  alta: "error",
+  alto: "error",
+  media: "warn",
+  média: "warn",
+  medio: "warn",
+  médio: "warn",
+  baixa: "ok",
+  baixo: "ok",
+};
+md.core.ruler.push("lr_nivel_celula", (state) => {
+  const tokens = state.tokens;
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].type !== "td_open") continue;
+    const inline = tokens[i + 1];
+    const level = inline?.type === "inline" && LEVEL_CELL[inline.content.trim().toLowerCase()];
+    if (level) tokens[i].attrJoin("class", `lr-nivel lr-nivel--${level}`);
+  }
 });
 
 // ---- Itens novos da rodada ----

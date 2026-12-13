@@ -9,10 +9,26 @@ test("código ganha cor, número de linha e caminho", () => {
   assert.match(html, /hljs-keyword/);
 });
 
-test("diff numera linhas antigas e novas e marca + e -", () => {
-  const html = md.render("```diff ts login.ts\n a();\n-b();\n+c();\n```\n");
-  assert.match(html, /<tr class="del"><td class="lr-n">2<\/td><td class="lr-n"><\/td>/);
-  assert.match(html, /<tr class="add"><td class="lr-n"><\/td><td class="lr-n">2<\/td>/);
+test("diff lado a lado pareia remoção e adição vizinhas", () => {
+  const html = md.render("```diff login.txt\n a\n-b\n+c\n+d\n```\n");
+  assert.match(html, /lr-lado/);
+  assert.match(
+    html,
+    /<tr><td class="lr-n del">2<\/td><td class="lr-l del">b<\/td><td class="lr-n add">2<\/td><td class="lr-l add">c<\/td><\/tr>/,
+  );
+  assert.match(html, /<tr><td class="lr-n vazio"><\/td><td class="lr-l vazio"><\/td><td class="lr-n add">3<\/td>/);
+});
+
+test("IDs citáveis e células de nível", () => {
+  assert.match(
+    md.renderInline("[#P1 alta] grave [#D2] neutro"),
+    /<span class="lr-id lr-id--error" title="alta">P1\.<\/span> grave <span class="lr-id">D2\.<\/span>/,
+  );
+  assert.equal(md.renderInline("[#P1 inexistente]"), "[#P1 inexistente]");
+  const html = md.render("| Risco | Impacto |\n|---|---|\n| x | Alto |\n| y | Média |\n| z | Alta demais |\n");
+  assert.match(html, /<td class="lr-nivel lr-nivel--error">Alto<\/td>/);
+  assert.match(html, /<td class="lr-nivel lr-nivel--warn">Média<\/td>/);
+  assert.match(html, /<td>Alta demais<\/td>/);
 });
 
 test("spans que atravessam linhas são fechados e reabertos", () => {

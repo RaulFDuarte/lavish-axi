@@ -56,6 +56,7 @@ código com cor, linhas numeradas e caminho
 ```
 
 Texto: ++melhorou++ !!piorou!! ==atenção==   Selos: [!alta] [!media] [!baixa] [!ok]
+IDs no início de itens: [#D1] (neutro) ou [#P1 alta] / [#P2 media] / [#P3 baixa] (na cor da gravidade)
 
 ::: html
 <div>HTML livre, só quando nada acima serve</div>
@@ -67,8 +68,9 @@ Texto: ++melhorou++ !!piorou!! ==atenção==   Selos: [!alta] [!media] [!baixa] 
 - Comece pelo contexto que evita idas e voltas: o que é, por que agora, estado atual e restrições. Depois o resto.
 - Sem subtítulo abaixo do título e sem índice de seções.
 - Relatório: abra com `::: resumo` (conclusão e números-chave em negrito).
-- Itens que alguém vai citar (decisões, riscos, problemas, passos) ganham ID em negrito no início: **D1**, **R1**, **P1**, **S1**.
-- Listas de problemas ou riscos vão da mais grave para a menos grave, com selo `[!alta]`, `[!media]` ou `[!baixa]` no início.
+- Itens que alguém vai citar (decisões, riscos, problemas, passos) começam com ID: `- [#D1] texto`. O ID substitui a numeração (use lista com `-`, não `1.`).
+- Problemas e riscos levam a gravidade no próprio ID (`- [#P1 alta] texto`) e vão do mais grave para o menos grave. Não repita a gravidade em outro selo.
+- Tabela de riscos com colunas Probabilidade e Impacto: escreva só `Alta`, `Média` ou `Baixa` nelas (a cor é automática) e não acrescente gravidade separada; ela já é dada pelas duas colunas. Ordene as linhas pela combinação (impacto primeiro). Se quiser ID na primeira coluna, a cor dele segue a combinação: `[#R1 alta]` quando impacto alto e probabilidade média ou alta.
 - Em tabelas de métricas, marque a variação pelo efeito, não pela direção: `++-12% de erros++` é bom, `!!+8% de latência!!` é ruim. As linhas alternadas são automáticas.
 - Código sempre em bloco cercado com linguagem e caminho. Mudança de código sempre como `diff`.
 - Itens novos ou alterados na rodada (linha de tabela, item, opção, parágrafo) são destacados automaticamente. Não marque à mão.
