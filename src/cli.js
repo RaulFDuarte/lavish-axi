@@ -14,8 +14,8 @@ import { renderArchify } from "./archify.js";
 import { closeBrowser } from "./browser.js";
 import { checkLayout } from "./layout-check.js";
 import { parsePage } from "./parse.js";
-import { ASSET_DIR, renderPage, sectionHashes } from "./render.js";
-import { changedSections, readState, writeState } from "./state.js";
+import { ASSET_DIR, pageVersion, renderPage } from "./render.js";
+import { changes, readState, writeState } from "./state.js";
 
 const run = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -53,9 +53,9 @@ async function main(argv) {
     }
   }
 
-  const hashes = sectionHashes(page.sections);
+  const version = pageVersion(page.sections);
   const state = await readState(stateFile);
-  const changed = changedSections(state, hashes);
+  const changed = changes(state, version);
 
   await mkdir(path.join(dir, ASSET_DIR), { recursive: true });
   await copyFile(RAFER_CSS, path.join(dir, ASSET_DIR, "rafer.css"));
@@ -75,10 +75,10 @@ async function main(argv) {
   }
   await rename(candidate, htmlFile);
   const firstPublish = !state.ultimo;
-  await writeState(stateFile, state, hashes);
+  await writeState(stateFile, state, version);
 
   console.log(`Publicado: ${htmlFile}`);
-  if (changed.size) console.log(`Marcadas como alteradas: ${[...changed].join(", ")}`);
+  if (changed.sections.size) console.log(`Marcadas como alteradas: ${[...changed.sections].join(", ")}`);
   if (problems.length) console.log(`Publicado com ${problems.length} aviso(s) de layout ignorado(s) por --forcar.`);
   if (firstPublish && !flags.has("--sem-abrir")) {
     const { stdout } = await run("lavish-axi", [htmlFile], { timeout: 60_000 });

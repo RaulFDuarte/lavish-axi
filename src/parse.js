@@ -7,6 +7,7 @@
 //   :::
 //   ::: diagrama tipo=workflow arquivo=fluxo.json      (archify)
 //   ::: quadro                                        (Mermaid que vira whiteboard Excalidraw)
+//   ::: resumo                                        (destaque no topo: conclusão e números-chave)
 //   ::: html                                          (HTML livre)
 
 export function parsePage(source) {
@@ -89,8 +90,8 @@ function directive(kind, attrs, inner) {
       throw new Error(`Escolha "${attrs.id || attrs.titulo}" sem alternativas ("- Rótulo: descrição").`);
     return { kind, attrs, intro: intro.join("\n"), options };
   }
-  if (kind === "diagrama" || kind === "quadro" || kind === "html") return { kind, attrs, text: inner };
-  throw new Error(`Bloco desconhecido "::: ${kind}". Use escolha, diagrama, quadro ou html.`);
+  if (["diagrama", "quadro", "html", "resumo"].includes(kind)) return { kind, attrs, text: inner };
+  throw new Error(`Bloco desconhecido "::: ${kind}". Use escolha, resumo, diagrama, quadro ou html.`);
 }
 
 function assignIds(sections) {

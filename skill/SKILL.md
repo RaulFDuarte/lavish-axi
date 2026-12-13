@@ -41,13 +41,42 @@ flowchart LR
   A --> B
 :::
 
+::: resumo
+Conclusão em 1-2 frases, com os números-chave em **negrito**.
+:::
+
+```ts src/caminho/arquivo.ts
+código com cor, linhas numeradas e caminho
+```
+
+```diff ts src/caminho/arquivo.ts
+ linha igual
+-linha removida
++linha nova
+```
+
+Texto: ++melhorou++ !!piorou!! ==atenção==   Selos: [!alta] [!media] [!baixa] [!ok]
+
 ::: html
 <div>HTML livre, só quando nada acima serve</div>
 :::
 ```
 
+## Regras de conteúdo
+
+- Comece pelo contexto que evita idas e voltas: o que é, por que agora, estado atual e restrições. Depois o resto.
+- Sem subtítulo abaixo do título e sem índice de seções.
+- Relatório: abra com `::: resumo` (conclusão e números-chave em negrito).
+- Itens que alguém vai citar (decisões, riscos, problemas, passos) ganham ID em negrito no início: **D1**, **R1**, **P1**, **S1**.
+- Listas de problemas ou riscos vão da mais grave para a menos grave, com selo `[!alta]`, `[!media]` ou `[!baixa]` no início.
+- Em tabelas de métricas, marque a variação pelo efeito, não pela direção: `++-12% de erros++` é bom, `!!+8% de latência!!` é ruim. As linhas alternadas são automáticas.
+- Código sempre em bloco cercado com linguagem e caminho. Mudança de código sempre como `diff`.
+- Itens novos ou alterados na rodada (linha de tabela, item, opção, parágrafo) são destacados automaticamente. Não marque à mão.
+
+## Estrutura
+
 - Toda pergunta ganha um campo de comentário. A página ganha um comentário geral e o botão de envio (Ctrl+Enter). Não crie esses campos.
 - Decisões: use `escolha`, uma por decisão, com a consequência de cada opção na descrição.
-- Diagramas: `diagrama` usa uma spec JSON do archify (`tipo`: architecture, workflow, sequence, dataflow ou lifecycle). Escreva a spec seguindo a skill archify (`~/.agents/skills/archify/SKILL.md`: um schema e um exemplo). O `lavish-rafer` valida com o archify e falha com o diagnóstico se ela não passar. Cada nó e seta é anotável separadamente.
+- Diagramas: `diagrama` usa uma spec JSON do archify. Escolha o `tipo` pelo que o leitor precisa ver: `sequence` para troca de mensagens entre atores ao longo do tempo (atores em colunas; ex.: login, chamadas de API), `workflow` para etapas de um processo, `architecture` para componentes, `dataflow` para dados, `lifecycle` para estados. Escreva a spec seguindo a skill archify (`~/.agents/skills/archify/SKILL.md`: um schema e um exemplo). O `lavish-rafer` valida com o archify e falha com o diagnóstico se ela não passar. Cada nó e seta é anotável separadamente.
 - `quadro` (Mermaid que vira Excalidraw editável) só quando o usuário precisar desenhar ou ligar pontos. Para mostrar algo, use `diagrama`.
 - Mostre, não descreva: diagrama, tabela ou comparação antes de parágrafos. Seja breve.

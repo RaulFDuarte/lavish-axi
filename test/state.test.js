@@ -1,17 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { changedSections } from "../src/state.js";
+import { changes } from "../src/state.js";
+
+const v = (hashes, linhas = {}) => ({ hashes, linhas });
 
 test("primeira publicação não marca nada", () => {
-  assert.deepEqual([...changedSections({ base: null, ultimo: null }, { a: "1" })], []);
+  const c = changes({ base: null, ultimo: null }, v({ a: "1" }));
+  assert.deepEqual([...c.sections], []);
 });
 
-test("marca só o que mudou desde a última publicação, inclusive seção nova", () => {
-  const state = { base: null, ultimo: { a: "1", b: "1" } };
-  assert.deepEqual([...changedSections(state, { a: "1", b: "2", c: "1" })], ["b", "c"]);
+test("marca seção alterada e as linhas novas dela; seção nova só no nível da seção", () => {
+  const state = { base: null, ultimo: v({ a: "1", b: "1" }, { a: ["x"], b: ["| r1 |", "| r2 |"] }) };
+  const c = changes(state, v({ a: "1", b: "2", c: "1" }, { a: ["x"], b: ["| r1 |", "| r2 |", "| r3 |"], c: ["y"] }));
+  assert.deepEqual([...c.sections], ["b", "c"]);
+  assert.deepEqual([...c.lines.get("b")], ["| r3 |"]);
+  assert.equal(c.lines.has("c"), false);
 });
 
 test("republicar o mesmo conteúdo mantém as marcas da rodada", () => {
-  const state = { base: { a: "1", b: "1" }, ultimo: { a: "1", b: "2" } };
-  assert.deepEqual([...changedSections(state, { a: "1", b: "2" })], ["b"]);
+  const state = { base: v({ a: "1", b: "1" }, { b: ["old"] }), ultimo: v({ a: "1", b: "2" }, { b: ["old", "new"] }) };
+  const c = changes(state, v({ a: "1", b: "2" }, { b: ["old", "new"] }));
+  assert.deepEqual([...c.sections], ["b"]);
+  assert.deepEqual([...c.lines.get("b")], ["new"]);
 });

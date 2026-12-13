@@ -2,32 +2,39 @@
 // envio vêm daqui e dos arquivos em assets/; o agente só escreve o conteúdo.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import MarkdownIt from "markdown-it";
-
-const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
-
-// Tabelas ficam na coluna de texto, com rolagem própria quando forem largas.
-md.renderer.rules.table_open = () => '<div class="lr-tabela" data-lr-rola><table>\n';
-md.renderer.rules.table_close = () => "</table></div>\n";
+import { escapeHtml, md } from "./markdown.js";
 
 export const ASSET_DIR = "lavish-rafer";
 
 // Embutido no HTML: o iframe do Lavish não tem origem, e módulo externo exigiria CORS.
 const QUADRO_JS = readFileSync(new URL("../assets/quadro.js", import.meta.url), "utf8");
 
-export function sectionHashes(sections) {
-  return Object.fromEntries(
-    sections.map((s) => [
-      s.id,
-      createHash("sha256")
-        .update(JSON.stringify([s.title, s.blocks]))
-        .digest("hex")
-        .slice(0, 16),
-    ]),
-  );
+// Versão da página para o estado: hash e linhas de cada seção.
+export function pageVersion(sections) {
+  const hashes = {};
+  const linhas = {};
+  for (const s of sections) {
+    hashes[s.id] = createHash("sha256")
+      .update(JSON.stringify([s.title, s.blocks]))
+      .digest("hex")
+      .slice(0, 16);
+    linhas[s.id] = s.blocks.flatMap((b) =>
+      sourceText(b)
+        .split("\n")
+        .map((l) => l.trim()),
+    );
+  }
+  return { hashes, linhas };
+}
+
+function sourceText(block) {
+  if (block.kind === "escolha")
+    return [block.intro, ...block.options.map((o) => `${o.label}: ${o.description}`)].join("\n");
+  return block.text || "";
 }
 
 export function renderPage({ meta, sections }, { diagrams, changed }) {
+  const changedSections = changed.sections;
   const mode = meta.modo === "tela" ? "tela" : "documento";
   const title = meta.titulo || sections.find((s) => s.title)?.title || "Página";
   const hasQuestions = sections.some((s) => s.blocks.some((b) => b.kind === "escolha"));
@@ -36,9 +43,10 @@ export function renderPage({ meta, sections }, { diagrams, changed }) {
 
   const body = sections
     .map((section) => {
-      const mark = changed.has(section.id);
+      const mark = changedSections.has(section.id);
+      const novas = changed.lines.get(section.id);
       const heading = section.title ? `<h2>${md.renderInline(section.title)}</h2>\n` : "";
-      const blocks = section.blocks.map((block) => renderBlock(block, diagrams)).join("\n");
+      const blocks = section.blocks.map((block) => renderBlock(block, diagrams, novas)).join("\n");
       return `<section id="${section.id}" class="lr-secao${mark ? " lr-mudou" : ""}">\n${mark ? '<span class="lr-selo">mudou nesta rodada</span>\n' : ""}${heading}${blocks}\n</section>`;
     })
     .join("\n");
@@ -73,8 +81,9 @@ ${hasWhiteboard ? `<script type="module">\n${QUADRO_JS}</script>\n` : ""}</body>
 `;
 }
 
-function renderBlock(block, diagrams) {
-  if (block.kind === "markdown") return md.render(block.text);
+function renderBlock(block, diagrams, novas) {
+  if (block.kind === "markdown") return md.render(block.text, { novas });
+  if (block.kind === "resumo") return `<aside class="lr-resumo">${md.render(block.text, { novas })}</aside>`;
   if (block.kind === "html") return block.text;
   if (block.kind === "quadro") {
     const caption = block.attrs.titulo ? `<figcaption>${escapeHtml(block.attrs.titulo)}</figcaption>` : "";
@@ -85,17 +94,17 @@ function renderBlock(block, diagrams) {
     const caption = block.attrs.titulo ? `<figcaption>${escapeHtml(block.attrs.titulo)}</figcaption>` : "";
     return `<figure class="lr-largo lr-diagrama lr-dg-${block.id}" id="${block.id}" data-lavish-diagram="${block.id}">${caption}${diagram.svg}</figure>`;
   }
-  if (block.kind === "escolha") return renderChoice(block);
+  if (block.kind === "escolha") return renderChoice(block, novas);
   throw new Error(`bloco sem renderizador: ${block.kind}`);
 }
 
-function renderChoice(block) {
+function renderChoice(block, novas) {
   const multiple = Boolean(block.attrs.multipla);
   const title = block.attrs.titulo || "Escolha";
   const options = block.options
     .map(
       (o) =>
-        `<label class="lr-opcao"><input class="rf-checkbox" type="${multiple ? "checkbox" : "radio"}" name="${block.id}" value="${escapeHtml(o.label)}"><span><b>${md.renderInline(o.label)}</b>${o.description ? ` <span class="lr-desc">${md.renderInline(o.description)}</span>` : ""}</span></label>`,
+        `<label class="lr-opcao${novas?.has(`${o.label}: ${o.description}`.trim()) ? " lr-novo" : ""}"><input class="rf-checkbox" type="${multiple ? "checkbox" : "radio"}" name="${block.id}" value="${escapeHtml(o.label)}"><span><b>${md.renderInline(o.label)}</b>${o.description ? ` <span class="lr-desc">${md.renderInline(o.description)}</span>` : ""}</span></label>`,
     )
     .join("\n");
   return `<fieldset class="rf-surface lr-pergunta" id="${block.id}" data-lavish-question="${block.id}">
@@ -107,6 +116,4 @@ ${options}
 </fieldset>`;
 }
 
-export function escapeHtml(text) {
-  return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-}
+export { escapeHtml };
