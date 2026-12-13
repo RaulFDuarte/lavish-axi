@@ -44,6 +44,10 @@ export function readNodeLabel(labelEl) {
 // happened to be over.
 export function mermaidNodeElement(el) {
   if (!el || !el.closest) return null;
+  // Fork rafer: qualquer bloco marcado com data-lavish-node (ex.: nós e setas de diagramas archify)
+  // vira alvo de anotação próprio, com o rótulo do atributo.
+  const marked = el.closest("[data-lavish-node]");
+  if (marked) return marked;
   const node = el.closest("g.node, g.nodes > g");
   if (!node) return null;
   const svg = node.closest("svg");
@@ -61,11 +65,12 @@ export function mermaidNodeFrom(el, selector) {
   const svg = node.closest("svg");
 
   const labelEl = node.querySelector(".nodeLabel, .label, foreignObject span, text");
+  const markedLabel = node.getAttribute("data-lavish-node") || "";
   return {
     type: "mermaid-node",
-    diagramId: svg.id || "",
+    diagramId: svg?.id || node.closest("[data-lavish-diagram]")?.getAttribute("data-lavish-diagram") || "",
     nodeId: node.id || "",
-    label: readNodeLabel(labelEl),
+    label: markedLabel ? markedLabel.slice(0, 120) : readNodeLabel(labelEl),
     selector: typeof selector === "function" ? selector(node) : "",
   };
 }

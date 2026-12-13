@@ -317,3 +317,22 @@ test("normalizeMermaidNodeTarget coerces missing/non-string fields to strings", 
     selector: "",
   });
 });
+
+test("fork rafer: a data-lavish-node block is its own annotation target with its declared label", () => {
+  const rect = el("rect");
+  const node = el("g", { id: "node-planner", attrs: { "data-lavish-node": "Agent Planner" }, children: [rect] });
+  const svg = el("svg", { children: [node] });
+  el("div", { attrs: { "data-lavish-diagram": "fluxo" }, children: [svg] });
+
+  assert.equal(mermaidNodeElement(rect), node);
+  assert.deepEqual(
+    mermaidNodeFrom(rect, () => "#node-planner"),
+    {
+      type: "mermaid-node",
+      diagramId: "fluxo",
+      nodeId: "node-planner",
+      label: "Agent Planner",
+      selector: "#node-planner",
+    },
+  );
+});

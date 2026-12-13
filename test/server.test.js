@@ -4529,9 +4529,9 @@ test("a shutdown that names no reason claims none", async () => {
   }
 });
 
-test("resolveIdleTimeoutMs defaults, parses, and only explicit opt-outs disable", () => {
-  assert.equal(resolveIdleTimeoutMs({}), 30 * 60_000);
-  assert.equal(resolveIdleTimeoutMs({ LAVISH_AXI_IDLE_TIMEOUT_MS: "" }), 30 * 60_000);
+test("fork rafer: resolveIdleTimeoutMs never idles out by default, parses, and only explicit opt-outs disable", () => {
+  assert.equal(resolveIdleTimeoutMs({}), null);
+  assert.equal(resolveIdleTimeoutMs({ LAVISH_AXI_IDLE_TIMEOUT_MS: "" }), null);
   assert.equal(resolveIdleTimeoutMs({ LAVISH_AXI_IDLE_TIMEOUT_MS: "5000" }), 5000);
   assert.equal(resolveIdleTimeoutMs({ LAVISH_AXI_IDLE_TIMEOUT_MS: "0" }), null);
   assert.equal(resolveIdleTimeoutMs({ LAVISH_AXI_IDLE_TIMEOUT_MS: "off" }), null);

@@ -1,4 +1,4 @@
-/* global document, location, window */
+/* global document, location, window, Notification */
 
 // Fork rafer: tema da chrome pelo horário (noite das 19h às 6h). Testes trocam Date e document por
 // stubs, então qualquer falha aqui só mantém o tema "dia" padrão do CSS.
@@ -207,6 +207,7 @@ let annotation = true;
 // Page defaults follow artifact loads until the reviewer explicitly chooses a mode.
 let annotationOverridden = false;
 let annotationDefaultReceived = false;
+let pagePanelDefaultApplied = false;
 let ended = false;
 let agentPresence = "waiting";
 const layoutGateEnabled = sessionData.layoutGateEnabled !== false;
@@ -4397,6 +4398,17 @@ window.addEventListener("message", (event) => {
     // Reconcile even if frame load replayed the old mode before this report arrived.
     postToFrame({ type: "lavish:setAnnotationMode", enabled: annotation && !ended });
   }
+  // Fork rafer: na primeira carga desta aba, a página decide se a conversa começa recolhida
+  // (páginas com feedback embutido) ou aberta (telas sem controles). Depois vale o botão.
+  if (
+    msg.type === "lavish:annotationMode" &&
+    !pagePanelDefaultApplied &&
+    (msg.panel === "collapsed" || msg.panel === "open")
+  ) {
+    pagePanelDefaultApplied = true;
+    panelCollapsed = msg.panel === "collapsed";
+    applyPanelCollapsed();
+  }
   if (msg.type === "lavish:queuePrompt") {
     enqueuePrompt(msg.prompt);
     // Queued from inside the artifact, where the closed dock is the only sign it landed.
@@ -4810,9 +4822,54 @@ function noteLiveEventsUnreachable() {
   setChromeOutdated(true, "");
 }
 
+// ---- Fork rafer: aviso de página pronta ----
+// Quando o agente atualiza a página ou responde com a aba em segundo plano, pisca o título da aba e,
+// se o navegador permitir, mostra uma notificação. A permissão é pedida no primeiro envio.
+let readyBlinkTimer = 0;
+function requestReadyNotificationPermission() {
+  try {
+    if (typeof Notification !== "undefined" && Notification.permission === "default") {
+      void Notification.requestPermission();
+    }
+  } catch {
+    // Sem notificações, sobra o título piscando.
+  }
+}
+function signalReadyWhileHidden(message) {
+  if (!document.hidden) return;
+  try {
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      const notification = new Notification(document.title.replace(/^● /, ""), { body: message, tag: "lavish-" + key });
+      notification.onclick = () => {
+        window.focus();
+        notification.close();
+      };
+    }
+  } catch {
+    // Sem notificações, sobra o título piscando.
+  }
+  if (readyBlinkTimer) return;
+  const original = document.title;
+  let on = false;
+  readyBlinkTimer = window.setInterval(() => {
+    on = !on;
+    document.title = on ? "● " + message : original;
+  }, 900);
+  const stop = () => {
+    if (document.hidden) return;
+    window.clearInterval(readyBlinkTimer);
+    readyBlinkTimer = 0;
+    document.title = original;
+    document.removeEventListener("visibilitychange", stop);
+  };
+  document.addEventListener("visibilitychange", stop);
+}
+document.addEventListener("pointerdown", requestReadyNotificationPermission, { once: true });
+
 events.set("reload", () => {
   resetFrame().then((reloaded) => {
     if (reloaded) refreshWhiteboardSource();
+    if (reloaded) signalReadyWhileHidden("Página atualizada");
   });
 });
 events.set("chrome-reload", (data) => reloadAfterServerRestart(String(data.reason || "")));
@@ -4820,6 +4877,7 @@ events.set("chrome-reload", (data) => reloadAfterServerRestart(String(data.reaso
 // it; it is only running the previous version of the chrome, which is the user's to act on.
 events.set("chrome-outdated", (data) => setChromeOutdated(true, String(data.reason || "")));
 events.set("agent-reply", (data) => {
+  signalReadyWhileHidden("O agente respondeu");
   const entry = {
     ...data,
     role: "agent",

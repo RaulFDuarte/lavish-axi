@@ -266,7 +266,8 @@ export function isValidWhiteboardChannelToken(token, secret, sessionKey, now = D
 // LAVISH_AXI_IDLE_TIMEOUT_MS to 0/off to disable, or to a custom millisecond budget.
 export function resolveIdleTimeoutMs(env = process.env) {
   const raw = env.LAVISH_AXI_IDLE_TIMEOUT_MS?.trim();
-  if (raw === undefined || raw === "") return DEFAULT_IDLE_TIMEOUT_MS;
+  // Fork rafer: sem variável, o servidor nunca se desliga por ociosidade (respostas podem vir horas depois).
+  if (raw === undefined || raw === "") return null;
   if (raw === "0" || raw.toLowerCase() === "off") return null;
   const value = Number(raw);
   if (!Number.isFinite(value) || value <= 0) return DEFAULT_IDLE_TIMEOUT_MS;
