@@ -2063,6 +2063,23 @@ body.layout-gate-active iframe#artifact {
    ========================================================================== */
 :root,
 :root[data-rf="dia"] {
+  --ink-900: #152523;
+  --ink-800: #16202b;
+  --ink-700: #16202b;
+  --ink-600: #1d2a35;
+  --steel-700: rgba(143, 220, 198, 0.14);
+  --steel-600: rgba(143, 220, 198, 0.24);
+  --steel-500: rgba(143, 220, 198, 0.36);
+  --steel-400: #8fa3a0;
+  --steel-300: #8fa3a0;
+  --steel-200: #b5c6c0;
+  --steel-100: #c9d7d2;
+  --cream-50: #f4faf7;
+  --cream-100: #e8f2ee;
+  --cream-200: #c9d7d2;
+  --brass-500: #8fdcc6;
+  --brass-400: #b2e8d8;
+  --brass-ink: #0c1f1a;
   --bg: #152523;
   --bg-panel: #16202b;
   --bg-bar: #16202b;
@@ -2081,6 +2098,23 @@ body.layout-gate-active iframe#artifact {
   --danger: #ff7a6b;
 }
 :root[data-rf="noite"] {
+  --ink-900: #1c1514;
+  --ink-800: #2a1e17;
+  --ink-700: #2a1e17;
+  --ink-600: #3d2a15;
+  --steel-700: rgba(224, 160, 100, 0.14);
+  --steel-600: rgba(224, 160, 100, 0.24);
+  --steel-500: rgba(224, 160, 100, 0.36);
+  --steel-400: #a8957a;
+  --steel-300: #a8957a;
+  --steel-200: #c8b79d;
+  --steel-100: #dccdb5;
+  --cream-50: #fbf3e4;
+  --cream-100: #f2e6d0;
+  --cream-200: #dccdb5;
+  --brass-500: #b2d98a;
+  --brass-400: #c4e49e;
+  --brass-ink: #142008;
   --bg: #1c1514;
   --bg-panel: #2a1e17;
   --bg-bar: #2a1e17;
