@@ -138,6 +138,7 @@ figcaption {
   width: 100%;
   resize: vertical;
   font: inherit;
+  font-weight: 400;
 }
 
 /* Envio: comentário geral e botão fixos no pé da página. */
