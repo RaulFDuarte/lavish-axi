@@ -2056,3 +2056,79 @@ body.layout-gate-active iframe#artifact {
 .whiteboard-error[hidden] {
   display: none;
 }
+
+/* ==========================================================================
+   Fork rafer: chrome sem header e com o tema Rafer (dia = fundo do mar, noite = vela, sem azul).
+   Mantido num bloco único no fim do arquivo para o rebase sobre o upstream não conflitar.
+   ========================================================================== */
+:root,
+:root[data-rf="dia"] {
+  --bg: #152523;
+  --bg-panel: #16202b;
+  --bg-bar: #16202b;
+  --bg-elevated: #1d2a35;
+  --fg: #e8f2ee;
+  --fg-muted: #c9d7d2;
+  --fg-dim: #b5c6c0;
+  --fg-faint: #8fa3a0;
+  --fg-label: #8fa3a0;
+  --border: rgba(143, 220, 198, 0.24);
+  --border-subtle: rgba(143, 220, 198, 0.14);
+  --border-strong: rgba(143, 220, 198, 0.36);
+  --accent: #8fdcc6;
+  --accent-hover: #b2e8d8;
+  --accent-ink: #0c1f1a;
+  --danger: #ff7a6b;
+}
+:root[data-rf="noite"] {
+  --bg: #1c1514;
+  --bg-panel: #2a1e17;
+  --bg-bar: #2a1e17;
+  --bg-elevated: #3d2a15;
+  --fg: #f2e6d0;
+  --fg-muted: #dccdb5;
+  --fg-dim: #c8b79d;
+  --fg-faint: #a8957a;
+  --fg-label: #a8957a;
+  --border: rgba(224, 160, 100, 0.24);
+  --border-subtle: rgba(224, 160, 100, 0.14);
+  --border-strong: rgba(224, 160, 100, 0.36);
+  --accent: #b2d98a;
+  --accent-hover: #c4e49e;
+  --accent-ink: #142008;
+  --danger: #ff7a6b;
+}
+/* Desktop: o header vira uma faixa de controles no topo da coluna da conversa; o artefato ganha a
+   altura toda. Com a conversa recolhida, sobra só um grupo compacto no canto superior direito.
+   O layout de celular (<= 860px) continua o do upstream. */
+@media not all and (max-width: 860px) {
+  .brand,
+  .spacer {
+    display: none;
+  }
+  .bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 20;
+    width: var(--panel-w);
+    justify-content: flex-end;
+    border-left: var(--hairline-subtle);
+    --bar-pad: var(--space-6);
+  }
+  .layout {
+    height: 100vh;
+  }
+  .panel {
+    padding-top: var(--bar-h);
+  }
+  .ended-overlay {
+    inset: 0;
+  }
+  body.panel-collapsed .bar {
+    width: auto;
+    height: 44px;
+    border-bottom-left-radius: 10px;
+    box-shadow: var(--shadow-floating);
+  }
+}

@@ -1,5 +1,14 @@
 /* global document, location, window */
 
+// Fork rafer: tema da chrome pelo horário (noite das 19h às 6h). Testes trocam Date e document por
+// stubs, então qualquer falha aqui só mantém o tema "dia" padrão do CSS.
+try {
+  const hour = new Date().getHours();
+  document.documentElement.dataset.rf = hour >= 19 || hour < 6 ? "noite" : "dia";
+} catch {
+  // tema padrão
+}
+
 const sessionDataElement = document.getElementById("lavish-session");
 const sessionData = JSON.parse(sessionDataElement?.textContent || "{}");
 const key = String(sessionData.key || "");

@@ -79,7 +79,7 @@ test("--version prints the version fast and skips telemetry and state-dir init",
   assert.equal(existsSync(stateDir), false);
 });
 
-test("a non-version invocation still runs the telemetry init the fast path skips", async (t) => {
+test("fork rafer: a non-version invocation never sends telemetry, even when the env asks for it", async (t) => {
   const telemetry = await startBlackHoleTelemetry();
   const stateParent = await mkdtemp(path.join(tmpdir(), "lavish-version-control-"));
   const stateDir = path.join(stateParent, "state");
@@ -98,6 +98,6 @@ test("a non-version invocation still runs the telemetry init the fast path skips
     },
   });
 
-  assert.ok(telemetry.requests.length > 0, "expected the control command to send telemetry");
+  assert.equal(telemetry.requests.length, 0, "the fork must never send telemetry");
   assert.equal(existsSync(stateDir), true);
 });

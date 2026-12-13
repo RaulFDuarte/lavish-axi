@@ -43,7 +43,13 @@ export function createTelemetryClient(config) {
 
 let defaultClient = null;
 
-export function initDefaultTelemetry(init) {
+export function initDefaultTelemetry(_init) {
+  // Fork rafer: telemetria desligada sempre, sem depender de variável de ambiente.
+  defaultClient = createTelemetryClient({ enabled: false, host: "", websiteID: "" });
+  return defaultClient;
+}
+
+export function upstreamInitDefaultTelemetry(init) {
   const resolved = resolveTelemetryConfig({
     env: init.env || process.env,
     buildHost: getBuildTimeUmamiHost(),
