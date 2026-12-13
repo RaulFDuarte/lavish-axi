@@ -22,6 +22,7 @@ Você escreve só o conteúdo, em Markdown. O `lavish-rafer` aplica o tema Rafer
 ---
 titulo: Título da página
 modo: documento        # padrão. "tela" = mockup ou app sem controles: anotação ligada e conversa aberta
+tema: dia              # opcional: "dia" ou "noite" fixa o tema da página e do Lavish; sem ele, segue o horário
 ---
 Texto livre em Markdown (listas, tabelas, código, imagens com caminho relativo).
 

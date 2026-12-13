@@ -4409,6 +4409,10 @@ window.addEventListener("message", (event) => {
     panelCollapsed = msg.panel === "collapsed";
     applyPanelCollapsed();
   }
+  // Fork rafer: a página que declara tema Rafer (dia ou noite) vale mais que o horário.
+  if (msg.type === "lavish:annotationMode" && (msg.theme === "dia" || msg.theme === "noite")) {
+    document.documentElement.dataset.rf = msg.theme;
+  }
   if (msg.type === "lavish:queuePrompt") {
     enqueuePrompt(msg.prompt);
     // Queued from inside the artifact, where the closed dock is the only sign it landed.

@@ -36,6 +36,8 @@ function sourceText(block) {
 export function renderPage({ meta, sections }, { diagrams, changed }) {
   const changedSections = changed.sections;
   const mode = meta.modo === "tela" ? "tela" : "documento";
+  // tema: dia ou noite fixa o tema (página e chrome do Lavish); sem ele, segue o horário.
+  const theme = meta.tema === "dia" || meta.tema === "noite" ? meta.tema : "";
   const title = meta.titulo || sections.find((s) => s.title)?.title || "Página";
   const hasQuestions = sections.some((s) => s.blocks.some((b) => b.kind === "escolha"));
   const hasWhiteboard = sections.some((s) => s.blocks.some((b) => b.kind === "quadro"));
@@ -60,13 +62,12 @@ export function renderPage({ meta, sections }, { diagrams, changed }) {
       : "";
 
   return `<!doctype html>
-<html lang="pt-BR" data-theme="dia" data-lavish-annotate="${mode === "tela" ? "on" : "off"}" data-lavish-panel="${mode === "tela" ? "open" : "collapsed"}">
+<html lang="pt-BR" data-theme="${theme || "dia"}" data-lavish-annotate="${mode === "tela" ? "on" : "off"}" data-lavish-panel="${mode === "tela" ? "open" : "collapsed"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<script>{const h=new Date().getHours();document.documentElement.dataset.theme=(h>=19||h<6)?"noite":"dia";}</script>
-<link rel="stylesheet" href="${ASSET_DIR}/rafer.css">
+${theme ? "" : '<script>{const h=new Date().getHours();document.documentElement.dataset.theme=(h>=19||h<6)?"noite":"dia";}</script>\n'}<link rel="stylesheet" href="${ASSET_DIR}/rafer.css">
 <link rel="stylesheet" href="${ASSET_DIR}/pagina.css">
 ${diagramCss ? `<style>\n${diagramCss}\n</style>\n` : ""}</head>
 <body class="rf">
